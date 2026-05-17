@@ -12,7 +12,7 @@ class HomeController extends Controller {
         $this->render('home', [
             'title'    => $data['title'],
             'subtitle' => $data['subtitle'],
-            'features' => $data['features'],
+            'description' => $data['description'],
         ]);
     }
 }
