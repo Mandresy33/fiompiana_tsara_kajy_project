@@ -81,7 +81,7 @@
 }
 
 body {
-    font-family: 'Georgia', serif;
+    font-family: 'Candara', serif;
     background-color: white;
     color: #1a1a1a;
 }
@@ -221,7 +221,7 @@ body {
     outline: none;
     background: transparent;
     font-size: 1rem;
-    font-family: 'Georgia', serif;
+    font-family: 'Candara', serif;
     color: #2b0a0a;
     width: 100%;
     height: 100%;
@@ -229,6 +229,7 @@ body {
 
 .login__field input::placeholder {
     color: #a09080a8;
+    font-family: 'Candara', sans-serif;
 }
 
 /* Bouton Hiditra */
@@ -361,7 +362,7 @@ body {
     color: #7a2020;
     font-size: 2rem;
     font-weight: 700;
-    font-family: 'Georgia', serif;
+    font-family: 'Candara', serif;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -375,7 +376,7 @@ body {
 }
 
 .welcome__name {
-    font-family: 'Dancing Script', cursive;
+    font-family: 'Candara', cursive;
     font-size: 2.2rem;
     font-weight: 700;
     color: #2b0a0a;
@@ -384,7 +385,8 @@ body {
 
 /* Badge type de compte */
 .welcome__badge {
-    display: inline-block;
+    display: flex;
+    align-items: center;
     background: #faf0ee;
     color: #7a2020;
     border: 1px solid #f0cfc5;
@@ -415,6 +417,7 @@ body {
     gap: 0.7rem;
     width: 100%;
     margin-top: 0.5rem;
+
 }
 
 .welcome__btn {
@@ -422,7 +425,7 @@ body {
     width: 100%;
     padding: 0.75rem;
     border-radius: 8px;
-    font-family: 'Georgia', serif;
+    font-family: 'Candara', serif;
     font-size: 0.95rem;
     font-weight: 700;
     text-decoration: none;
