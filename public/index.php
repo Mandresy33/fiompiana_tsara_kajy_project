@@ -1,4 +1,6 @@
 <?php
+
+session_start();           // ← ajouter en tout premier
 define('ROOT_PATH', dirname(__DIR__));
 
 // Autoload Composer
