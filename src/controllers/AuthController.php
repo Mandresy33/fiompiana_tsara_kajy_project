@@ -44,21 +44,24 @@ class AuthController extends Controller
         }
 
         // 4. Créer la session
-        session_start();
         $_SESSION['user_id']   = $user['id'];
         $_SESSION['user_name'] = $user['name'];
         $_SESSION['user_email']= $user['email'];
         $_SESSION['user_account_type'] = $user['account_type'];
 
         // 5. Rediriger vers l'accueil
-        header('Location: /welcome');
+        $destination = match($_SESSION['user_account_type']) {
+            'supplier' => '/supplier/dashboard',
+            default    => '/welcome',
+        };
+        header('Location: ' . $destination);
         exit;
     }
 
     // Déconnexion
     public function logout(): void
     {
-        session_start();
+        //session_start();
         session_destroy();
         header('Location: /login');
         exit;

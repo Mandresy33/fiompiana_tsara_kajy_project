@@ -14,7 +14,14 @@ class Controller
         if ($layout === 'auth') {
             $headerPath = $basePath . "/views/layouts/header_auth.php";
             $footerPath = $basePath . "/views/layouts/footer_auth.php";
-        } else {
+        }elseif ($layout === 'supplier') {
+            $headerPath = $basePath . "/views/layouts/header_supplier.php";
+            $footerPath = $basePath . "/views/layouts/footer_supplier.php";
+        }elseif ($layout === 'store') {
+            $headerPath = $basePath . "/views/layouts/header_store.php";
+            $footerPath = $basePath . "/views/layouts/footer_supplier.php";
+        }
+        else {
             $headerPath = $basePath . "/views/layouts/header.php";
             $footerPath = $basePath . "/views/layouts/footer.php";
         }

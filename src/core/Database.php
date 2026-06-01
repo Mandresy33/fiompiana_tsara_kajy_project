@@ -12,7 +12,7 @@ class Database
         $this->pdo = getConnection();
     }
 
-    public static function getInstance(): Database
+    public static function getInstance(): self
     {
         if (self::$instance === null) {
             self::$instance = new self();

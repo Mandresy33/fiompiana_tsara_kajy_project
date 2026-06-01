@@ -13,19 +13,25 @@ class Router {
     }
 
     public function dispatch(string $uri, string $method): void {
-        $route = $this->routes[$method][$uri] ?? null;
+        foreach ($this->routes[$method] ?? [] as $route => $action) {
 
-        if (!$route) {
-            http_response_code(404);
-            echo "404 — Page introuvable";
-            return;
+            // Convertir {id} en regex
+            $pattern = preg_replace('/\{[a-z]+\}/', '([^/]+)', $route);
+            $pattern = '#^' . $pattern . '$#';
+
+            if (preg_match($pattern, $uri, $matches)) {
+                array_shift($matches); // retirer le match complet
+
+                [$controllerName, $methodName] = explode('@', $action);
+                $class = "App\\Controllers\\$controllerName";
+
+                $controller = new $class();
+                $controller->$methodName(...$matches); // passer l'id en paramètre
+                return;
+            }
         }
 
-        // Format attendu : "HomeController@index"
-        [$controllerName, $methodName] = explode('@', $route);
-        $class = "App\\Controllers\\$controllerName";
-
-        $controller = new $class();
-        $controller->$methodName();
+        http_response_code(404);
+        echo "404 — Page introuvable";
     }
 }
