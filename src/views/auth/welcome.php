@@ -1,7 +1,7 @@
 <?php
 // Labels lisibles par type de compte
 $accountLabels = [
-    'farmer'   => ['label' => 'Mpiompy',    'icon' => '🌾'],
+    'farmer'   => ['label' => 'Mpiompy',    'icon' => ''],
     'client'   => ['label' => 'Mpividy',     'icon' => '🛒'],
     'supplier' => ['label' => 'Mpanome',     'icon' => '📦'],
     'admin'    => ['label' => 'Administrateur', 'icon' => '⚙️'],
@@ -26,7 +26,7 @@ $account = $accountLabels[$account_type] ?? $accountLabels['simple'];
 
         <!-- Badge type de compte -->
         <span class="welcome__badge">
-            <?= $account['icon'] ?> <?= htmlspecialchars($account['label']) ?>
+            <img src="/assets/images/icon/user-check.png" alt="Type de compte"> <?= htmlspecialchars($account['label']) ?>
         </span>
 
         <!-- Email -->
