@@ -1,14 +1,16 @@
 <section class="hero">
-
-    <!-- Colonne gauche : grille de photos -->
     <div class="hero__photo">
-        <img src="assets/images/heroImage.png" alt="heroImage">
+        <img src="assets/images/heroImage.png" alt="heroImage" class="hero__img">
+        <div class="hero__photo-overlay"></div>
     </div>
-    <!-- Colonne droite : texte sur fond rose -->
     <div class="hero__text">
+        <span class="hero__badge">fiompiana tsara kajy</span>
         <h1 class="hero__title"><?= htmlspecialchars($title) ?></h1>
         <p class="hero__subtitle"><?= htmlspecialchars($subtitle) ?></p>
         <p class="hero__description"><?= htmlspecialchars($description) ?></p>
+        <div class="hero__actions">
+            <a href="/register" class="hero__btn hero__btn--primary">Hanomboka</a>
+            <a href="/about"    class="hero__btn hero__btn--ghost">Ahalala bebe kokoa</a>
+        </div>
     </div>
-
 </section>
