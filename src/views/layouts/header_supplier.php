@@ -10,12 +10,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Candal&family=Cherish&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/assets/css/app.css">
     <link rel="stylesheet" href="/assets/css/supplier.css">
+    <link rel="stylesheet" href="/assets/css/store.css">
 </head>
 <body class="supplier-body">
 
 <header class="supplier-header">
     <a class="header-auth__logo" href="/">
-        e-ompy
+        e-varotra
     </a>
     <div class="supplier-header__right">
         <a href="#" class="supplier-header__icon-btn">

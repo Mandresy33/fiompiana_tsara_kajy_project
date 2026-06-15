@@ -119,4 +119,45 @@ class ProductStoreModel extends Model
         ');
         return $stmt->fetchAll(\PDO::FETCH_ASSOC);
     }
+
+    /** Trouve un produit par nom ou le crée s'il n'existe pas */
+    public function findOrCreateProduct(string $productName, int $categoryId = 1): int|false
+    {
+        // Cherche le produit existant
+        $stmt = $this->db->getPdo()->prepare('
+            SELECT id FROM products WHERE LOWER(name) = LOWER(:name)
+        ');
+        $stmt->execute(['name' => $productName]);
+        $existing = $stmt->fetch(\PDO::FETCH_ASSOC);
+        
+        if ($existing) {
+            return (int)$existing['id'];
+        }
+        
+        // Crée le nouveau produit si n'existe pas
+        $stmt = $this->db->getPdo()->prepare('
+            INSERT INTO products (name, category_id, url_image)
+            VALUES (:name, :category_id, :url_image)
+        ');
+        $result = $stmt->execute([
+            'name' => $productName,
+            'category_id' => $categoryId,
+            'url_image' => '',
+        ]);
+        
+        if ($result) {
+            return (int)$this->db->getPdo()->lastInsertId();
+        }
+        
+        return false;
+    }
+
+    /** Récupère la liste des catégories */
+    public function getCategories(): array
+    {
+        $stmt = $this->db->getPdo()->query('
+            SELECT id, name FROM categories ORDER BY name ASC
+        ');
+        return $stmt->fetchAll(\PDO::FETCH_ASSOC);
+    }
 }

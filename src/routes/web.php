@@ -4,6 +4,8 @@
 $router->get('/', 'HomeController@index');
 $router->get('/home', 'HomeController@index');
 $router->get('/login', 'AuthController@index');
+$router->get('/about', 'AboutController@index');
+$router->get('/project', 'HomeController@project');
 $router->post('/login', 'AuthController@store'); 
 $router->get('/logout', 'AuthController@logout');
 $router->get('/welcome', 'AuthController@welcome');
@@ -17,24 +19,27 @@ $router->get('/supplier/store/{id}/edit',   'SupplierController@editStore');
 $router->post('/supplier/store/{id}/edit',  'SupplierController@updateStore');
 $router->post('/supplier/store/{id}/delete','SupplierController@deleteStore');
 
-// Store dashboard
-$router->get('/store/{id}',                  'StoreController@dashboard');
-
+// Dashboard magasin
+$router->get('/store/{id}',                          'StoreController@dashboard');
+ 
 // Produits
-$router->get('/store/{id}/products',         'StoreController@products');
-$router->get('/store/{id}/products/new',     'StoreController@newProduct');
-$router->post('/store/{id}/products/new',    'StoreController@createProduct');
-$router->get('/store/{id}/products/{pid}/edit',  'StoreController@editProduct');
-$router->post('/store/{id}/products/{pid}/edit', 'StoreController@updateProduct');
-$router->post('/store/{id}/products/{pid}/delete','StoreController@deleteProduct');
-
+$router->get('/store/{id}/products',                 'StoreController@products');
+$router->get('/store/{id}/products/new',             'StoreController@newProduct');
+$router->post('/store/{id}/products/new',            'StoreController@createProduct');
+$router->get('/store/{id}/products/{pid}/edit',      'StoreController@editProduct');
+$router->post('/store/{id}/products/{pid}/edit',     'StoreController@updateProduct');
+$router->post('/store/{id}/products/{pid}/delete',   'StoreController@deleteProduct');
+ 
 // Stocks
-$router->get('/store/{id}/stocks',           'StoreController@stocks');
-$router->post('/store/{id}/stocks/{pid}',    'StoreController@updateStock');
-
+$router->get('/store/{id}/stocks',                   'StoreController@stocks');
+$router->post('/store/{id}/stocks/{pid}',            'StoreController@updateStock');
+ 
 // Commandes
-$router->get('/store/{id}/orders',           'StoreController@orders');
-
+$router->get('/store/{id}/orders',                   'StoreController@orders');
+$router->get('/store/{id}/orders/{oid}',             'StoreController@orderDetail');
+$router->post('/store/{id}/orders/{oid}/paid',       'StoreController@markPaid');
+ 
 // Clients & notifications
-$router->get('/store/{id}/clients',          'StoreController@clients');
-$router->post('/store/{id}/clients/notify',  'StoreController@sendNotification');
+$router->get('/store/{id}/clients',                  'StoreController@clients');
+$router->post('/store/{id}/clients/notify',          'StoreController@sendNotification');
+ 

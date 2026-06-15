@@ -11,20 +11,30 @@
     <div class="sdash__grid" id="storeGrid">
         <?php foreach ($stores as $store): ?>
         <div class="sdash__card" data-name="<?= htmlspecialchars(strtolower($store['name'])) ?>">
-            <div class="sdash__card-img"></div>
+
+            <!-- ← Seule l'image est cliquable -->
+            <a href="/store/<?= $store['id'] ?>" class="sdash__card-link">
+                <div class="sdash__card-img"></div>
+            </a>
+
             <div class="sdash__card-footer">
                 <span class="sdash__card-name"><?= htmlspecialchars($store['name']) ?></span>
                 <div class="sdash__card-actions">
-                    <a href="/supplier/store/<?= $store['id'] ?>/edit" class="sdash__action-btn" title="Modifier">
+                    <a href="/supplier/store/<?= $store['id'] ?>/edit"
+                       class="sdash__action-btn" title="Modifier"
+                       onclick="event.stopPropagation()">
                         <img src="/assets/images/icon/pencil.svg" alt="Edit" style="width:16px;height:16px;">
                     </a>
                     <form method="POST" action="/supplier/store/<?= $store['id'] ?>/delete"
-                          onsubmit="return confirm('Supprimer ce magasin ?')" style="display:inline">
+                          onsubmit="return confirm('Supprimer ce magasin ?')"
+                          style="display:inline"
+                          onclick="event.stopPropagation()">
                         <button type="submit" class="sdash__action-btn sdash__action-btn--delete" title="Supprimer">
                             <img src="/assets/images/icon/trash.svg" alt="Delete" style="width:16px;height:16px;">
                         </button>
                     </form>
-                    <button class="sdash__action-btn" title="Plus">
+                    <button class="sdash__action-btn" title="Plus"
+                            onclick="event.stopPropagation()">
                         <img src="/assets/images/icon/ellipsis.svg" alt="More" style="width:16px;height:16px;">
                     </button>
                 </div>
@@ -37,7 +47,9 @@
         <?php endif; ?>
     </div>
 
-    <a href="/supplier/store/new" class="sdash__add-btn" title="Nouveau magasin"><img src="/assets/images/icon/plus.svg" alt=""></a>
+    <a href="/supplier/store/new" class="sdash__add-btn" title="Nouveau magasin">
+        <img src="/assets/images/icon/plus.svg" alt="">
+    </a>
 
 </div>
 

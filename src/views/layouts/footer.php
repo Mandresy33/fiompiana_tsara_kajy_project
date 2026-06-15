@@ -14,7 +14,7 @@
                 <ul>
                     <li><a href="/">Fandraisana</a></li>
                     <li><a href="/about">Mombamomba</a></li>
-                    <li><a href="/contact">Fiompiana Tsara Kajy</a></li>
+                    <li><a href="/project">Fiompiana Tsara Kajy</a></li>
                     <li><a href="/login">Hiditra</a></li>
                 </ul>
             </div>
@@ -51,5 +51,21 @@
         </div>
     </div>
 </footer>
+<script>
+    const burger   = document.getElementById('burger');
+    const navLinks = document.getElementById('navLinks');
+
+    burger.addEventListener('click', () => {
+        burger.classList.toggle('open');
+        navLinks.classList.toggle('open');
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            burger.classList.remove('open');
+            navLinks.classList.remove('open');
+        });
+    });
+</script>
 </body>
 </html>

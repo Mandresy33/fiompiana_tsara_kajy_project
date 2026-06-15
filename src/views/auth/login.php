@@ -2,6 +2,7 @@
     <div class="login__card">
 
         <h1 class="login__title">e-ompy</h1>
+        <div class="login__title-line"></div>
 
         <?php if ($error): ?>
             <div class="login__error">
