@@ -21,6 +21,14 @@ $router->post('/supplier/store/{id}/delete','SupplierController@deleteStore');
 
 // Dashboard magasin
 $router->get('/store/{id}',                          'StoreController@dashboard');
+
+// Marketplace client
+$router->get('/marketplace',                         'MarketPlaceController@index');
+$router->get('/marketplace/search',                  'MarketPlaceController@search');
+$router->get('/marketplace/show/{id}',               'MarketPlaceController@show');
+$router->get('/marketplace/orders',                  'MarketPlaceController@myOrders');
+$router->get('/marketplace/orders/{id}',             'MarketPlaceController@orderDetail');
+$router->post('/marketplace/order',                  'MarketPlaceController@createOrder');
  
 // Produits
 $router->get('/store/{id}/products',                 'StoreController@products');
