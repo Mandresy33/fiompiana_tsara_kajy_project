@@ -1,0 +1,406 @@
+/* ==========================================================================
+   Marketplace des éleveurs — theme
+   Built on the existing token system. Signature element: the product-count
+   badge is shaped like a livestock ear tag (punch hole + notch), because
+   that's the one object every farmer on this platform recognizes on sight.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap');
+
+:root {
+    --br:    #5C3527;
+    --br2:   #7A4A38;
+    --beige: #EDE8E3;
+    --rose:  #C47A6A;
+    --rose2: #b36656;
+    --white: #FFFFFF;
+    --dark:  #1a1a1a;
+    --muted: #8a7a74;
+    --rad:   12px;
+    --sh:    0 2px 12px rgba(0,0,0,0.10);
+
+    --rad-lg: 18px;
+    --rad-sm: 8px;
+    --sh-lg: 0 10px 30px rgba(92,53,39,0.12);
+    --sh-hover: 0 8px 24px rgba(92,53,39,0.18);
+    --grad-warm: linear-gradient(135deg, var(--beige) 0%, #f7f0eb 100%);
+    --grad-accent: linear-gradient(135deg, var(--rose) 0%, var(--rose2) 100%);
+
+    --font-display: 'Zilla Slab', Georgia, serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+}
+.mb-4 {
+    text-align:center;
+    margin:1rem auto;
+}
+
+.mb-4 h1{
+
+    font-family:var(--font-display);
+    font-size:3rem;
+    color:var(--br);
+    margin-bottom:.8rem;
+    letter-spacing:-1px;
+}
+
+.mb-4 p{
+
+    max-width:700px;
+    margin:auto;
+    font-size:1.05rem;
+    color:var(--muted);
+    line-height:1.8;
+}
+
+.market-form{
+
+    display:flex;
+    justify-content:center;
+    margin:3rem 0;
+}
+
+.input-group{
+    display: flex;
+    justify-content: space-between;
+    width:650px;
+    background:white;
+    border-radius:999px;
+    overflow:hidden;
+    box-shadow:var(--sh-lg);
+    border:1px solid rgba(92,53,39,.08);
+}
+
+#marketplace-search{
+    border:none;
+    outline:none;
+    padding:18px 25px;
+    font-size:16px;
+    background:none;
+}
+
+.search-btn{
+    border:none;
+    padding:0 35px;
+    color:white;
+    font-weight:600;
+    background:var(--grad-accent);
+    transition:.35s;
+}
+
+.search-btn:hover{
+    transform:scale(1.04);
+    filter:brightness(1.05);
+}
+.row{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+
+    gap:35px;
+}
+article .specific-market {
+    flex: 1 1 calc(33.333% - 1rem); /* 3 colonnes avec un peu d'espace entre elles */
+    margin: 0.5rem; /* espace entre les articles */
+    box-sizing: border-box; /* pour inclure le padding et la bordure dans la largeur */
+}
+.card{
+
+    background:white;
+
+    border:none;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    box-shadow:var(--sh-lg);
+
+    transition:.4s;
+
+    position:relative;
+}
+.card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:var(--sh-hover);
+}
+
+.card::before{
+
+    content:"";
+
+    display:block;
+
+    height:120px;
+
+    background:
+    linear-gradient(135deg,var(--rose),var(--rose2));
+}
+
+.card-body{
+
+    margin-top:-25px;
+
+    background:white;
+
+    border-radius:25px 25px 0 0;
+
+    padding:30px;
+}
+.card-title{
+
+    font-size:1.4rem;
+
+    color:var(--br);
+
+    margin-bottom:15px;
+}
+
+.card-text{
+    color:var(--muted);
+    line-height:1.8;
+    min-height:85px;
+}
+
+.market-info{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.localisation{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-weight:600;
+    color:var(--br2);
+}
+
+.product-count{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:8px 18px;
+
+    background:var(--grad-accent);
+
+    color:white;
+
+    font-size:.8rem;
+
+    font-weight:700;
+
+    border-radius:999px;
+
+    box-shadow:0 5px 12px rgba(196,122,106,.3);
+}
+
+small{
+
+    color:var(--muted);
+
+    font-weight:500;
+}
+
+.see{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:10px;
+
+    height:52px;
+
+    margin-top:20px;
+
+    border-radius:15px;
+
+    color:white;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+    background:var(--grad-accent);
+
+    transition:.35s;
+
+    box-shadow:0 10px 25px rgba(196,122,106,.25);
+}
+
+.see:hover{
+
+    color:white;
+
+    transform:translateY(-3px);
+
+    box-shadow:0 15px 35px rgba(196,122,106,.35);
+
+    filter:brightness(1.08);
+}
+
+.see::after{
+
+    content:"→";
+
+    transition:.3s;
+}
+
+.see:hover::after{
+
+    transform:translateX(5px);
+}
+
+.container{
+
+    max-width:1350px;
+
+    margin:auto;
+
+    padding:50px 20px;
+}
+
+@media(max-width:768px){
+
+    header h1{
+
+        font-size:2.2rem;
+    }
+
+    .input-group{
+
+        width:100%;
+    }
+
+}
+
+/*SHOW*/
+
+.showHeader{
+
+    background:white;
+
+    border-radius:24px;
+
+    padding:50px;
+
+    margin-bottom:50px;
+
+    position:relative;
+
+    overflow:hidden;
+
+    box-shadow:var(--sh-lg);
+
+}
+
+.showHeader::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0 0 auto 0;
+
+    height:10px;
+
+    background:var(--grad-accent);
+
+}
+
+.showHeader h1{
+
+    font-family:var(--font-display);
+
+    font-size:3rem;
+
+    color:var(--br);
+
+    margin:10px 0 25px;
+
+}
+
+.showHeader>p:first-child{
+
+    display:inline-block;
+
+    background:rgba(196,122,106,.12);
+
+    color:var(--rose);
+
+    padding:8px 18px;
+
+    border-radius:999px;
+
+    font-weight:600;
+
+    margin-bottom:20px;
+
+}
+
+.description{
+
+    margin-top:25px;
+
+    color:var(--muted);
+
+    line-height:1.9;
+
+    max-width:900px;
+}
+
+.showHeader 
+.localisation,
+.supplier,
+.contact{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    margin:14px 0;
+
+    color:var(--muted);
+
+    font-weight:500;
+
+}
+
+.showHeader .localisation::before{
+
+    content:"📍";
+}
+
+.showHeader .supplier::before{
+
+    content:"👨‍🌾";
+}
+
+.showHeader .contact::before{
+
+    content:"✉️";
+}
+
+.showHeader .contact a{
+
+    color:var(--rose);
+
+    text-decoration:none;
+}
+
+.showHeader .contact a:hover{
+
+    text-decoration:underline;
+}

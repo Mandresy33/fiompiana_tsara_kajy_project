@@ -20,7 +20,10 @@ class Controller
         }elseif ($layout === 'store') {
             $headerPath = $basePath . "/views/layouts/header_store.php";
             $footerPath = $basePath . "/views/layouts/footer_supplier.php";
-        } 
+        } elseif ($layout === 'marketplace') {
+                $headerPath = $basePath . "/views/layouts/header_marketplace.php";
+            $footerPath = $basePath . "/views/layouts/footer.php";
+        }   
         else {
             $headerPath = $basePath . "/views/layouts/header.php";
             $footerPath = $basePath . "/views/layouts/footer.php";

@@ -7,6 +7,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Candal&family=Cherish&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/assets/css/app.css">
     <link rel="stylesheet" href="/assets/css/project.css">
+    <link rel="stylesheet" href="/assets/css/marketplace.css">
 </head>
 <body>
 
