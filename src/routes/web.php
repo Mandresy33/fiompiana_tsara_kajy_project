@@ -50,4 +50,41 @@ $router->post('/store/{id}/orders/{oid}/paid',       'StoreController@markPaid')
 // Clients & notifications
 $router->get('/store/{id}/clients',                  'StoreController@clients');
 $router->post('/store/{id}/clients/notify',          'StoreController@sendNotification');
+
+// ═══════════════════════════════════════════════════════
+// ESPACE ÉLEVEUR — Gestion de projet & simulation
+// (P-04 à P-12 du sitemap — sans vente, sans forum)
+// ═══════════════════════════════════════════════════════
+
+// P-04 — Mes projets
+$router->get('/farmer/projects',                      'FarmerController@projects');
+
+// P-05 — Nouveau projet (+ UC-04 déclenche la simulation)
+$router->get('/farmer/projects/new',                  'FarmerController@newProject');
+$router->post('/farmer/projects/new',                 'FarmerController@createProject');
+
+// P-06 — Rapport de simulation
+$router->get('/farmer/projects/{id}/simulation',       'FarmerController@simulationReport');
+
+// P-07 — Validation / démarrage (Brouillon → Actif)
+$router->post('/farmer/projects/{id}/validate',        'FarmerController@validateProject');
+
+// P-08 — Annulation du projet
+$router->get('/farmer/projects/{id}/cancel',           'FarmerController@cancelConfirm');
+$router->post('/farmer/projects/{id}/cancel',          'FarmerController@cancelProject');
+
+// P-09 — Tableau de bord financier du projet
+$router->get('/farmer/projects/{id}',                  'FarmerController@dashboard');
+$router->get('/farmer/projects/{id}/export',           'FarmerController@exportFinancials');
+
+// P-10 — Suivi journalier
+$router->get('/farmer/projects/{id}/monitoring',       'FarmerController@dailyMonitoring');
+$router->post('/farmer/projects/{id}/monitoring',      'FarmerController@storeDailyMonitoring');
+
+// P-11 — Centre d'alertes intelligentes
+$router->get('/farmer/alerts',                         'FarmerController@alertsCenter');
+$router->post('/farmer/alerts/{id}/read',              'FarmerController@markAlertRead');
+
+// P-12 — Historique des projets
+$router->get('/farmer/history',                        'FarmerController@history');
  

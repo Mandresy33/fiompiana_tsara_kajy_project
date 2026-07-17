@@ -52,6 +52,7 @@ class AuthController extends Controller
         // 5. Rediriger vers l'accueil
         $destination = match($_SESSION['user_account_type']) {
             'supplier' => '/supplier/dashboard',
+            'farmer'   => '/farmer/projects',
             default    => '/welcome',
         };
         header('Location: ' . $destination);
