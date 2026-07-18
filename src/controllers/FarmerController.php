@@ -10,6 +10,8 @@ use App\Models\SimulationModel;
 use App\Models\DailyMonitoringModel;
 use App\Models\FinancialIndicatorModel;
 use App\Models\AlertModel;
+use App\Models\DemandModel;
+use App\Models\FarmerProductModel;
 
 class FarmerController extends Controller
 {
@@ -422,5 +424,41 @@ class FarmerController extends Controller
             'projects' => $projectModel->getHistory($farmerId),
             'statusLabels' => Enums::STATUS_LABELS,
         ]), 'farmer');
+    }
+
+    // ─────────────────────────────────────
+    // FTK13/17 — DEMANDES CLIENTS (E-vidy côté éleveur)
+    // Parcourt les demandes d'achat ouvertes ; met en avant celles qui
+    // correspondent aux spécialités déclarées par l'éleveur.
+    // ─────────────────────────────────────
+    public function demandsList(): void
+    {
+        $farmerId    = $this->requireFarmer();
+        $demandModel = new DemandModel();
+        $productModel = new FarmerProductModel();
+
+        $categoryId = !empty($_GET['category']) ? (int)$_GET['category'] : null;
+
+        $this->render('farmer/demands', array_merge($this->base($farmerId, 'demands'), [
+            'title'      => 'Demandes clients',
+            'matching'   => $demandModel->getMatchingForFarmer($farmerId),
+            'demands'    => $demandModel->getAvailable($categoryId),
+            'categories' => $productModel->getAllCategories(),
+            'currentCategory' => $categoryId,
+        ]), 'farmer');
+    }
+
+    /** L'éleveur indique qu'il prend en charge une demande client (FTK13) */
+    public function acceptDemand(string $id): void
+    {
+        $this->requireFarmer();
+        $demandModel = new DemandModel();
+        $demand = $demandModel->getById((int)$id);
+
+        if ($demand && $demand['isAvailable']) {
+            $demandModel->markFulfilled((int)$id);
+        }
+
+        $this->redirect('/farmer/demands');
     }
 }

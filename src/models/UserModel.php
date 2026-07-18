@@ -90,9 +90,7 @@ class UserModel extends Model
 
         } catch (\Exception $e) {
             $pdo->rollBack();
-            error_log($e->getMessage()); // écrit dans le log serveur
-            // Temporairement pour déboguer :
-            throw $e; // affiche l'erreur directement dans le navigateur
+            error_log('[UserModel::createUserWithDetails] ' . $e->getMessage());
             return false;
         }
     }

@@ -187,7 +187,10 @@
             });
             const data = await res.json();
             if (res.status === 401) {
-                window.location.href = '/login';
+                const goLogin = confirm('Mila miditra amin\'ny kaonty ianao vao afaka manao ny commande. Hiditra ve ianao izao ?');
+                if (goLogin) {
+                    window.location.href = '/login';
+                }
                 return;
             }
             if (!res.ok) {

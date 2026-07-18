@@ -70,6 +70,9 @@
                 <span>Mpivarotra voamarina</span>
                 <span>Vidim-barotra marina</span>
             </div>
+            <div class="proj-module__cta" style="margin-top:1.5rem;">
+                <a href="/marketplace" class="proj-cta__btn proj-cta__btn--primary">Hijery ny Marketplace</a>
+            </div>
         </div>
         <div class="proj-module__visual"
         style="background-image:url('assets/images/evarotra.jpg')">
@@ -106,7 +109,8 @@
         <p  class="proj-cta__sub">Midira amin'ny fiompiana tsara kajy ary ampiasao ny platform androany</p>
         <div class="proj-cta__actions">
             <a href="/register" class="proj-cta__btn proj-cta__btn--primary">Hamorona kaonty</a>
-            <a href="/contact"  class="proj-cta__btn proj-cta__btn--ghost">Mifandraisa aminay</a>
+            <a href="/marketplace" class="proj-cta__btn proj-cta__btn--primary">Hijery ny Marketplace</a>
+            <a href="/about"  class="proj-cta__btn proj-cta__btn--ghost">Mifandraisa aminay</a>
         </div>
     </div>
 </section>

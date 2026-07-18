@@ -66,6 +66,18 @@
             <span class="sidebar__label">Clients</span>
         </a>
 
+        <a href="/marketplace/show/<?= $store['id'] ?>" class="sidebar__item" target="_blank" rel="noopener"
+           title="Ouvrir la vitrine publique de ce magasin dans un nouvel onglet">
+            <span class="sidebar__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <path d="M16 10a4 4 0 01-8 0"/>
+                </svg>
+            </span>
+            <span class="sidebar__label">Voir sur la Marketplace</span>
+        </a>
+
         <div class="sidebar__divider"></div>
 
         <a href="/supplier/dashboard" class="sidebar__item">

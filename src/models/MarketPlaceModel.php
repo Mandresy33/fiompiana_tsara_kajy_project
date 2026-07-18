@@ -3,7 +3,7 @@ namespace App\Models;
 
 use App\Core\Model;
 
-class MarketplaceModel extends Model
+class MarketPlaceModel extends Model
 {
     /**
      * Récupère tous les magasins avec leur nombre de produits

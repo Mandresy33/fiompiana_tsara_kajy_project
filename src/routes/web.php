@@ -87,4 +87,30 @@ $router->post('/farmer/alerts/{id}/read',              'FarmerController@markAle
 
 // P-12 — Historique des projets
 $router->get('/farmer/history',                        'FarmerController@history');
- 
+
+// FTK13/17 — Demandes clients (côté éleveur)
+$router->get('/farmer/demands',                         'FarmerController@demandsList');
+$router->post('/farmer/demands/{id}/accept',             'FarmerController@acceptDemand');
+
+// ═══════════════════════════════════════════════════════
+// ESPACE CLIENT E-VIDY — Publication de demandes d'achat
+// ═══════════════════════════════════════════════════════
+
+// FTK12 — Mes demandes (liste)
+$router->get('/client/demands',                          'ClientController@index');
+
+// FTK12 — Nouvelle demande
+$router->get('/client/demands/new',                      'ClientController@newDemand');
+$router->post('/client/demands/new',                     'ClientController@createDemand');
+
+// FTK13 — Consultation détaillée, modification, suppression
+$router->get('/client/demands/{id}',                     'ClientController@show');
+$router->get('/client/demands/{id}/edit',                'ClientController@editDemand');
+$router->post('/client/demands/{id}/edit',                'ClientController@updateDemand');
+$router->post('/client/demands/{id}/delete',              'ClientController@deleteDemand');
+
+// ═══════════════════════════════════════════════════════
+// GUIDE ET FICHES DE FORMATION — FTK16 (accessible sans compte)
+// ═══════════════════════════════════════════════════════
+$router->get('/guide',                                   'GuideController@index');
+$router->get('/guide/{id}',                               'GuideController@show');

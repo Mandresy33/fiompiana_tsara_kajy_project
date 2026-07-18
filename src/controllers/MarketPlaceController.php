@@ -5,33 +5,13 @@ namespace App\Controllers;
 use App\Core\Controller;
 use App\Models\MarketPlaceModel;
 
-class MarketplaceController extends Controller
+class MarketPlaceController extends Controller
 {
     private MarketPlaceModel $marketplace;
 
     public function __construct()
     {
         $this->marketplace = new MarketPlaceModel();
-    }
-
-    /**
-     * Redirection vers une route donnée
-     */
-    private function redirect(string $path): void
-    {
-        header('Location: ' . $path);
-        exit;
-    }
-
-    /**
-     * Retourne une réponse JSON
-     */
-    private function json(array $data, int $status = 200): void
-    {
-        http_response_code($status);
-        header('Content-Type: application/json; charset=utf-8');
-        echo json_encode($data);
-        exit;
     }
 
     /**
