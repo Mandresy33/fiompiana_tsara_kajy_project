@@ -53,6 +53,7 @@ class AuthController extends Controller
         $destination = match($_SESSION['user_account_type']) {
             'supplier' => '/supplier/dashboard',
             'farmer'   => '/farmer/projects',
+            'client'   => '/client/demands',
             default    => '/welcome',
         };
         header('Location: ' . $destination);
@@ -111,6 +112,9 @@ class AuthController extends Controller
         $error = null;
         if (empty($name) || empty($firstname) || empty($email) || empty($password) || empty($account_type)) {
             $error = "Tous les champs obligatoires doivent être remplis.";
+        } elseif (!in_array($account_type, ['farmer', 'client', 'supplier'], true)) {
+            // "admin" n'est volontairement pas autorisé via l'auto-inscription publique.
+            $error = "Type de compte invalide.";
         } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
             $error = "Adresse email invalide.";
         } elseif (strlen($password) < 6) {

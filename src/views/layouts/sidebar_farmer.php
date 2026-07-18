@@ -52,7 +52,42 @@
             <span class="fm-sidebar__label-text">Historique</span>
         </a>
 
+        <a href="/farmer/demands"
+           class="fm-sidebar__item <?= ($active ?? '') === 'demands' ? 'fm-sidebar__item--active' : '' ?>">
+            <span class="fm-sidebar__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+                </svg>
+            </span>
+            <span class="fm-sidebar__label-text">Demandes clients</span>
+        </a>
+
+        <a href="/marketplace"
+           class="fm-sidebar__item <?= ($active ?? '') === 'marketplace' ? 'fm-sidebar__item--active' : '' ?>">
+            <span class="fm-sidebar__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <path d="M16 10a4 4 0 01-8 0"/>
+                </svg>
+            </span>
+            <span class="fm-sidebar__label-text">Marketplace</span>
+        </a>
+
         <div class="fm-sidebar__divider"></div>
+
+        <div class="fm-sidebar__divider"></div>
+
+        <a href="/guide"
+           class="fm-sidebar__item <?= ($active ?? '') === 'guide' ? 'fm-sidebar__item--active' : '' ?>">
+            <span class="fm-sidebar__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 19.5A2.5 2.5 0 016.5 17H20"/>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
+                </svg>
+            </span>
+            <span class="fm-sidebar__label-text">Guide</span>
+        </a>
 
         <a href="/welcome" class="fm-sidebar__item">
             <span class="fm-sidebar__icon">

@@ -24,6 +24,8 @@
         <li><a href="/">Fandraisana</a></li>
         <li><a href="/about">Mombamomba</a></li>
         <li><a href="/project">Fiompiana Tsara Kajy</a></li>
+        <li><a href="/marketplace">Marketplace</a></li>
+        <li><a href="/guide">Guide</a></li>
         <li class="navbar__login-mobile">
             <a href="/login" class="navbar__login">Hiditra</a>
         </li>

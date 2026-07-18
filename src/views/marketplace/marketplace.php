@@ -30,9 +30,9 @@
                                         <small class="text-muted">
                                             Par <?= htmlspecialchars($store['supplier_firstname'] . ' ' . $store['supplier_name']) ?>
                                         </small>
-                                        <span class="product-count"<?= (int)$store['product_count'] ?> produits disponibles"><?= $store['product_count'] ?> produits</span>
+                                        <span class="product-count" title="<?= (int)$store['product_count'] ?> produits disponibles"><?= (int)$store['product_count'] ?> produits</span>
                                     </div>
-                                    <a class="see" href="/marketplace/show/<?= $store['id'] ?>" class="btn btn-primary w-100">Voir le magasin</a>
+                                    <a href="/marketplace/show/<?= (int)$store['id'] ?>" class="see btn btn-primary w-100">Voir le magasin</a>
 
                                 </div>
                             </div>

@@ -41,7 +41,6 @@
             <option value="farmer"   <?= ($old['account_type'] ?? '') === 'farmer'   ? 'selected' : '' ?>>Mpamboly</option>
             <option value="client"   <?= ($old['account_type'] ?? '') === 'client'   ? 'selected' : '' ?>>Client</option>
             <option value="supplier" <?= ($old['account_type'] ?? '') === 'supplier' ? 'selected' : '' ?>>Mpamokatra</option>
-            <option value="admin"    <?= ($old['account_type'] ?? '') === 'admin'    ? 'selected' : '' ?>>Administrateur</option>
           </select>
         </div>
         <div class="reg__field">
