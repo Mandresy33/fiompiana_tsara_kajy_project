@@ -12,9 +12,9 @@
     <a href="/farmer/projects/<?= $project['id'] ?>" class="fm__back">← Dashboard</a>
   </div>
 
-  <?php if ($project['status'] !== 'active'): ?>
+  <?php if ($project_status !== \App\Core\Enums::STATUS_IN_PROGRESS): ?>
     <div class="fm__form-error">
-      Le suivi journalier n'est disponible que pour un projet <strong>Actif</strong>.
+      Le suivi journalier n'est disponible que pour un projet <strong>Démarré</strong>.
       Ce projet est actuellement « <?= htmlspecialchars($project['status']) ?> ».
     </div>
   <?php else: ?>

@@ -1,24 +1,34 @@
-<div class="container">
-    <header class="showHeader">
-        <p>Magasin</p>
-        <h1><?= htmlspecialchars($store['name']) ?></h1>
-        <p class="localisation"><strong>Localisation:</strong> <?= htmlspecialchars($store['localisation']) ?></p>
-        <p class="supplier"><strong>Fournisseur:</strong> <?= htmlspecialchars($store['supplier_firstname'] . ' ' . $store['supplier_name']) ?></p>
-        <p class="contact"><strong>Contact:</strong> <a href="mailto:<?= htmlspecialchars($store['supplier_email']) ?>"><?= htmlspecialchars($store['supplier_email']) ?></a></p>
-        <?php if (!empty($store['description'])): ?>
-            <p class="description"><?= nl2br(htmlspecialchars($store['description'])) ?></p>
-        <?php endif; ?>
+<div class="market-show">
+    <header class="market-show__hero">
+        <div class="market-show__hero-content">
+            <span class="market-pill">Magasin en ligne</span>
+            <h1><?= htmlspecialchars($store['name']) ?></h1>
+            <p class="market-show__lead">Découvrez les produits disponibles chez ce fournisseur et passez votre commande en quelques clics.</p>
+            <div class="market-show__meta">
+                <div class="market-show__meta-item">📍 <?= htmlspecialchars($store['localisation']) ?></div>
+                <div class="market-show__meta-item">👨‍🌾 <?= htmlspecialchars($store['supplier_firstname'] . ' ' . $store['supplier_name']) ?></div>
+                <div class="market-show__meta-item">✉️ <a href="mailto:<?= htmlspecialchars($store['supplier_email']) ?>"><?= htmlspecialchars($store['supplier_email']) ?></a></div>
+            </div>
+            <?php if (!empty($store['description'])): ?>
+                <p class="market-show__description"><?= nl2br(htmlspecialchars($store['description'])) ?></p>
+            <?php endif; ?>
+        </div>
+        <div class="market-show__hero-card">
+            <h3>À propos du fournisseur</h3>
+            <p>Livraisons rapides, produits fiables et suivi simple. Commandez directement depuis cette boutique.</p>
+            <a class="market-btn market-btn--ghost" href="mailto:<?= htmlspecialchars($store['supplier_email']) ?>">Contacter</a>
+        </div>
     </header>
 
-    <section aria-labelledby="store-products-heading" class="store-products">
-        <div class="">
+    <section aria-labelledby="store-products-heading" class="market-show__section">
+        <div class="market-show__toolbar">
             <div>
                 <h2 id="store-products-heading">Produits disponibles</h2>
-                <p class="text-muted mb-0">Filtrer les produits par catégorie ou parcourir l’inventaire.</p>
+                <p>Filtrez par catégorie ou parcourez l’inventaire selon vos besoins.</p>
             </div>
-            <form action="/marketplace/show/<?= (int)$store['id'] ?>" method="GET" class="form-show" aria-label="Filtrer les produits par catégorie">
+            <form action="/marketplace/show/<?= (int)$store['id'] ?>" method="GET" class="market-filter" aria-label="Filtrer les produits par catégorie">
                 <label for="category-filter" class="visually-hidden">Filtrer les produits par catégorie</label>
-                <select id="category-filter" name="category" class="form-select" aria-label="Catégorie de produit">
+                <select id="category-filter" name="category" class="market-select" aria-label="Catégorie de produit">
                     <option value="">Toutes les catégories</option>
                     <?php foreach ($categories as $category): ?>
                         <option value="<?= (int)$category['id'] ?>" <?= $selectedCategory === (int)$category['id'] ? 'selected' : '' ?>>
@@ -26,84 +36,64 @@
                         </option>
                     <?php endforeach; ?>
                 </select>
-                <button type="submit" class="btn btn-outline-primary">Filtrer</button>
+                <button type="submit" class="market-btn market-btn--ghost">Filtrer</button>
             </form>
         </div>
 
         <?php if (empty($products)): ?>
-            <div class="alert-msg" role="status">Aucun produit disponible pour le moment dans ce magasin.</div>
+            <div class="market-empty" role="status">Aucun produit disponible pour le moment dans ce magasin.</div>
         <?php else: ?>
-            <div class="row">
-                <div class="">
-                    <div class="table-responsive">
-                        <table class="table" id="products-table">
-                            <caption>Liste des produits disponibles dans le magasin <?= htmlspecialchars($store['name']) ?>.</caption>
-                            <thead class="product-table">
-                                <tr>
-                                    <th scope="col">Produit</th>
-                                    <th scope="col">Catégorie</th>
-                                    <th scope="col">Description</th>
-                                    <th scope="col">Prix unitaire</th>
-                                    <th scope="col">Stock</th>
-                                    <th scope="col">Qté à ajouter</th>
-                                    <th scope="col">Action</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <?php foreach ($products as $product): ?>
-                                    <tr data-product-id="<?= (int)$product['product_id'] ?>" data-name="<?= htmlspecialchars($product['product_name'], ENT_QUOTES) ?>" data-price="<?= (float)$product['unit_price'] ?>" data-stock="<?= (int)$product['quantity'] ?>">
-                                        <td><?= htmlspecialchars($product['product_name']) ?></td>
-                                        <td><?= htmlspecialchars($product['category_name']) ?></td>
-                                        <td><?= htmlspecialchars($product['description'] ?? '—') ?></td>
-                                        <td><?= number_format((float)$product['unit_price'], 0, ',', ' ') ?> Ar</td>
-                                        <td><?= (int)$product['quantity'] ?></td>
-                                        <td>
-                                            <input type="number" min="1" max="<?= (int)$product['quantity'] ?>" value="1" class="form-control form-control-sm add-qty" aria-label="Quantité pour <?= htmlspecialchars($product['product_name']) ?>">
-                                        </td>
-                                        <td>
-                                            <button class="btn btn-sm btn-primary add-to-cart">Ajouter</button>
-                                        </td>
-                                    </tr>
-                                <?php endforeach; ?>
-                            </tbody>
-                        </table>
-                    </div>
+            <div class="market-show__content">
+                <div class="market-product-grid">
+                    <?php foreach ($products as $product): ?>
+                        <article class="market-product-card"
+                                 data-product-id="<?= (int)$product['product_id'] ?>"
+                                 data-name="<?= htmlspecialchars($product['product_name'], ENT_QUOTES) ?>"
+                                 data-price="<?= (float)$product['unit_price'] ?>"
+                                 data-stock="<?= (int)$product['quantity'] ?>">
+                            <div class="market-product-card__top">
+                                <span class="market-pill market-pill--soft"><?= htmlspecialchars($product['category_name']) ?></span>
+                                <span class="market-product-card__stock">Stock: <?= (int)$product['quantity'] ?></span>
+                            </div>
+                            <h3><?= htmlspecialchars($product['product_name']) ?></h3>
+                            <p><?= htmlspecialchars($product['description'] ?? 'Produit disponible à la commande.') ?></p>
+                            <div class="market-product-card__footer">
+                                <div>
+                                    <p class="market-product-card__price"><?= number_format((float)$product['unit_price'], 0, ',', ' ') ?> Ar</p>
+                                    <span class="market-product-card__unit">Prix unitaire</span>
+                                </div>
+                                <div class="market-product-card__qty">
+                                    <label for="qty-<?= (int)$product['product_id'] ?>">Qté</label>
+                                    <input id="qty-<?= (int)$product['product_id'] ?>" type="number" min="1" max="<?= (int)$product['quantity'] ?>" value="1" class="market-qty-input" aria-label="Quantité pour <?= htmlspecialchars($product['product_name']) ?>">
+                                </div>
+                            </div>
+                            <button class="market-btn market-btn--primary add-to-cart">Ajouter au panier</button>
+                        </article>
+                    <?php endforeach; ?>
                 </div>
 
-                <aside class="aside-card">
-                    <div class="card">
-                        <div class="card-body">
-                            <h3 class="card-title">Panier</h3>
-                            <div id="cart-list" aria-live="polite">
-                                <p class="text-muted">Aucun produit dans le panier.</p>
-                            </div>
-                            <div class="">
-                                <p><strong>Total: </strong><span id="cart-total">0</span> Ar</p>
-                                <button id="checkout" class="success-btn">Commander</button>
-                            </div>
+                <aside class="market-cart-card">
+                    <div class="market-cart-card__header">
+                        <h3>Panier</h3>
+                        <span class="market-pill market-pill--soft">Commande</span>
+                    </div>
+                    <div id="cart-list" class="market-cart-list" aria-live="polite">
+                        <p class="market-cart-empty">Aucun produit dans le panier.</p>
+                    </div>
+                    <div class="market-cart-card__summary">
+                        <div class="market-cart-card__total">
+                            <span>Total</span>
+                            <strong><span id="cart-total">0</span> Ar</strong>
                         </div>
+                        <button id="checkout" class="market-btn market-btn--primary market-btn--full">Commander</button>
                     </div>
                 </aside>
             </div>
         <?php endif; ?>
     </section>
 
-    <a href="/marketplace" class="return-btn">Retour aux magasins</a>
+    <a href="/marketplace" class="market-back-link">← Retour aux magasins</a>
 </div>
-
-<style>
-.visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-}
-</style>
 
 <script>
 (() => {
@@ -119,15 +109,14 @@
         cartList.innerHTML = '';
         let total = 0;
         if (cart.size === 0) {
-            cartList.innerHTML = '<p class="text-muted">Aucun produit dans le panier.</p>';
+            cartList.innerHTML = '<p class="market-cart-empty">Aucun produit dans le panier.</p>';
         } else {
             const ul = document.createElement('ul');
-            ul.className = 'list-unstyled';
+            ul.className = 'market-cart-items';
             cart.forEach(item => {
                 const li = document.createElement('li');
-                li.className = 'd-flex justify-content-between align-items-center mb-2';
-                li.innerHTML = `<div><strong>${item.name}</strong><br><small class="text-muted">${item.quantity} × ${formatNumber(item.unit_price)} Ar</small></div><div><button class="btn btn-sm btn-outline-secondary decrease">−</button> <button class="btn btn-sm btn-outline-secondary increase">+</button> <button class="btn btn-sm btn-danger remove">×</button></div>`;
-                // buttons handlers
+                li.className = 'market-cart-item';
+                li.innerHTML = `<div><strong>${item.name}</strong><br><small>${item.quantity} × ${formatNumber(item.unit_price)} Ar</small></div><div class="market-cart-item__actions"><button class="market-cart-btn decrease">−</button><button class="market-cart-btn increase">+</button><button class="market-cart-btn remove">×</button></div>`;
                 li.querySelector('.decrease').addEventListener('click', () => updateQty(item.product_id, item.quantity - 1));
                 li.querySelector('.increase').addEventListener('click', () => updateQty(item.product_id, item.quantity + 1));
                 li.querySelector('.remove').addEventListener('click', () => { cart.delete(item.product_id); renderCart(); });
@@ -154,12 +143,12 @@
 
     document.querySelectorAll('.add-to-cart').forEach(btn => {
         btn.addEventListener('click', (e) => {
-            const tr = e.target.closest('tr');
-            const productId = Number(tr.getAttribute('data-product-id'));
-            const name = tr.getAttribute('data-name');
-            const unit_price = Number(tr.getAttribute('data-price'));
-            const stock = Number(tr.getAttribute('data-stock'));
-            const qtyInput = tr.querySelector('.add-qty');
+            const card = e.target.closest('.market-product-card');
+            const productId = Number(card.getAttribute('data-product-id'));
+            const name = card.getAttribute('data-name');
+            const unit_price = Number(card.getAttribute('data-price'));
+            const stock = Number(card.getAttribute('data-stock'));
+            const qtyInput = card.querySelector('.market-qty-input');
             let qty = Number(qtyInput.value) || 1;
             if (qty < 1) qty = 1;
             if (qty > stock) qty = stock;
@@ -197,7 +186,6 @@
                 alert(data.error || 'Erreur lors de la commande.');
                 return;
             }
-            // Success
             alert('Commande créée — ID: ' + data.order_id);
             window.location.href = '/marketplace/orders';
         } catch (err) {
@@ -206,7 +194,6 @@
         }
     });
 
-    // Initial render
     renderCart();
 })();
 </script>

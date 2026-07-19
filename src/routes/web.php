@@ -114,3 +114,10 @@ $router->post('/client/demands/{id}/delete',              'ClientController@dele
 // ═══════════════════════════════════════════════════════
 $router->get('/guide',                                   'GuideController@index');
 $router->get('/guide/{id}',                               'GuideController@show');
+
+// FTK15 — Forum communautaire
+$router->get('/forum',                                    'ForumController@index');
+$router->get('/forum/new',                                'ForumController@newSubject');
+$router->post('/forum/new',                               'ForumController@createSubject');
+$router->get('/forum/{id}',                               'ForumController@show');
+$router->post('/forum/{id}/reply',                        'ForumController@reply');

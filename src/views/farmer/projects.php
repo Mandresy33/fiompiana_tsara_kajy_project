@@ -53,7 +53,7 @@
             </td>
             <td><?= date('d/m/Y', strtotime($p['creation_date'])) ?></td>
             <td>
-              <?php if ($p['status'] === 'draft'): ?>
+              <?php if ($p['status'] === \App\Core\Enums::STATUS_NOT_STARTED): ?>
                 <a href="/farmer/projects/<?= $p['id'] ?>/simulation" class="fm__action">Voir simulation</a>
               <?php else: ?>
                 <a href="/farmer/projects/<?= $p['id'] ?>" class="fm__action">Dashboard</a>
