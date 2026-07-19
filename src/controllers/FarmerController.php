@@ -61,6 +61,19 @@ class FarmerController extends Controller
         ];
     }
 
+    public function normalizeProjectStatus(string $status): string
+    {
+        $key = strtolower(trim($status));
+
+        return match ($key) {
+            'started', 'start', 'active', 'inprogress', 'in_progress', 'ongoing' => Enums::STATUS_IN_PROGRESS,
+            'draft', 'notstarted', 'not_started', 'pending', 'new', '' => Enums::STATUS_NOT_STARTED,
+            'completed', 'complete', 'finished', 'done' => Enums::STATUS_FINISHED,
+            'cancelled', 'canceled', 'suspended', 'stopped', 'paused' => Enums::STATUS_SUSPENDED,
+            default => $status,
+        };
+    }
+
     // ─────────────────────────────────────
     // P-04 — MES PROJETS (liste)
     // ─────────────────────────────────────
@@ -174,6 +187,7 @@ class FarmerController extends Controller
         $this->render('farmer/simulation_report', array_merge($this->base($farmerId, 'projects'), [
             'title'      => 'Simulation — ' . $project['name'],
             'project'    => $project,
+            'project_status' => $this->normalizeProjectStatus((string)$project['status']),
             'simulation' => $simulation,
             'statusLabels' => Enums::STATUS_LABELS,
         ]), 'farmer');
@@ -186,8 +200,9 @@ class FarmerController extends Controller
     {
         $farmerId = $this->requireFarmer();
         $project  = $this->requireProject($farmerId, $id);
+        $projectStatus = $this->normalizeProjectStatus((string)$project['status']);
 
-        if ($project['status'] !== Enums::STATUS_NOT_STARTED) {
+        if ($projectStatus !== Enums::STATUS_NOT_STARTED) {
             header('Location: /farmer/projects/' . $id);
             exit;
         }
@@ -263,14 +278,37 @@ class FarmerController extends Controller
         $indicators = (new FinancialIndicatorModel())->getByProject((int)$id);
         $latest     = end($indicators) ?: null;
         $cumulative = (new DailyMonitoringModel())->getCumulativeStats((int)$id);
+        $projectStatus = $this->normalizeProjectStatus((string)$project['status']);
+
+        $chartFinance = array_map(static fn($indicator) => [
+            'date' => date('d/m', strtotime($indicator['calcul_date'])),
+            'real' => (float)$indicator['real_total_cost'],
+        ], $indicators);
+
+        $chartPerformance = array_map(static fn($indicator) => [
+            'date'   => date('d/m', strtotime($indicator['calcul_date'])),
+            'profit' => (float)$indicator['estimatedProfit'],
+            'alive'  => (int)$indicator['num_animal_alive'],
+        ], $indicators);
+
+        $initialAnimalsEstimate = max(0, (int)($latest['num_animal_alive'] ?? 0) + (int)($cumulative['total_mortality'] ?? 0));
+        $expenseBreakdown = [
+            ['label' => 'Aliments', 'value' => max(0, (float)($cumulative['total_food_quantity'] ?? 0) * Enums::DEFAULT_FOOD_PRICE_PER_KG)],
+            ['label' => 'Dépenses additionnelles', 'value' => max(0, (float)($cumulative['total_additional_expense'] ?? 0))],
+            ['label' => 'Acquisition', 'value' => $initialAnimalsEstimate * Enums::DEFAULT_ACQUISITION_COST],
+        ];
 
         $this->render('farmer/dashboard', array_merge($this->base($farmerId, 'projects'), [
             'title'      => 'Dashboard — ' . $project['name'],
             'project'    => $project,
+            'project_status' => $projectStatus,
             'indicators' => $indicators,
             'latest'     => $latest,
             'cumulative' => $cumulative,
             'statusLabels' => Enums::STATUS_LABELS,
+            'chartFinance' => $chartFinance,
+            'chartPerformance' => $chartPerformance,
+            'expenseBreakdown' => $expenseBreakdown,
         ]), 'farmer');
     }
 
@@ -313,6 +351,7 @@ class FarmerController extends Controller
         $this->render('farmer/monitoring', array_merge($this->base($farmerId, 'projects'), [
             'title'   => 'Suivi journalier — ' . $project['name'],
             'project' => $project,
+            'project_status' => $this->normalizeProjectStatus((string)$project['status']),
             'entries' => $entries,
             'error'   => null,
         ]), 'farmer');
@@ -322,8 +361,9 @@ class FarmerController extends Controller
     {
         $farmerId = $this->requireFarmer();
         $project  = $this->requireProject($farmerId, $id);
+        $projectStatus = $this->normalizeProjectStatus((string)$project['status']);
 
-        if ($project['status'] !== Enums::STATUS_IN_PROGRESS) {
+        if ($projectStatus !== Enums::STATUS_IN_PROGRESS) {
             header('Location: /farmer/projects/' . $id . '/monitoring');
             exit;
         }

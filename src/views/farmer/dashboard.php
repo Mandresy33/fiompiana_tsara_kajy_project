@@ -10,8 +10,8 @@
       <h2 class="fm__pagetitle"><?= htmlspecialchars($project['name']) ?></h2>
     </div>
     <div class="fm__head-actions">
-      <span class="fm__badge fm__badge--<?= $project['status'] ?>">
-        <?= htmlspecialchars($statusLabels[$project['status']] ?? $project['status']) ?>
+      <span class="fm__badge fm__badge--<?= $project_status ?>">
+        <?= htmlspecialchars($statusLabels[$project_status] ?? $project_status) ?>
       </span>
       <a href="/farmer/projects/<?= $project['id'] ?>/export" class="fm__btn-ghost">Exporter (CSV)</a>
     </div>
@@ -60,6 +60,35 @@
     </div>
   </div>
 
+  <div class="fm__panel fm__panel--full">
+    <div class="fm__panel-head">
+      <span class="fm__panel-title">Performance et vivabilité</span>
+    </div>
+    <div class="fm__chart-wrap">
+      <canvas id="performanceChart"></canvas>
+    </div>
+  </div>
+
+  <div class="fm__panel fm__panel--full">
+    <div class="fm__panel-head">
+      <span class="fm__panel-title">Répartition des dépenses</span>
+    </div>
+    <div class="fm__chart-grid">
+      <div class="fm__chart-wrap fm__chart-wrap--donut">
+        <canvas id="expenseChart"></canvas>
+      </div>
+      <div class="fm__chart-legend">
+        <?php foreach ($expenseBreakdown as $index => $item): ?>
+          <div class="fm__legend-item">
+            <span class="fm__legend-swatch" style="background: <?= $index === 0 ? '#C47A6A' : ($index === 1 ? '#6C9BD1' : '#5B8266') ?>;"></span>
+            <span><?= htmlspecialchars($item['label']) ?></span>
+            <strong><?= number_format((float)$item['value'], 0, ',', ' ') ?> Ar</strong>
+          </div>
+        <?php endforeach; ?>
+      </div>
+    </div>
+  </div>
+
   <!-- Historique des mesures -->
   <div class="fm__panel fm__panel--full">
     <div class="fm__panel-head">
@@ -87,8 +116,12 @@
 
   <!-- Actions sur le projet -->
   <div class="fm__form-actions">
-    <a href="/farmer/projects/<?= $project['id'] ?>/monitoring" class="fm__cta">Suivi journalier →</a>
-    <?php if ($project['status'] === 'active'): ?>
+    <?php if ($project_status === \App\Core\Enums::STATUS_NOT_STARTED): ?>
+      <a href="/farmer/projects/<?= $project['id'] ?>/simulation" class="fm__cta">Démarrer le projet →</a>
+    <?php else: ?>
+      <a href="/farmer/projects/<?= $project['id'] ?>/monitoring" class="fm__cta">Suivi journalier →</a>
+    <?php endif; ?>
+    <?php if ($project_status === \App\Core\Enums::STATUS_IN_PROGRESS): ?>
       <a href="/farmer/projects/<?= $project['id'] ?>/cancel" class="fm__btn-ghost">Annuler le projet</a>
     <?php endif; ?>
   </div>
@@ -98,22 +131,22 @@
 <?php if (!empty($indicators)): ?>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
 <script>
-const indicators = <?= json_encode(array_map(fn($i) => [
-    'date'   => date('d/m', strtotime($i['calcul_date'])),
-    'real'   => (float)$i['real_total_cost'],
-], $indicators)) ?>;
+const financeData = <?= json_encode($chartFinance) ?>;
+const performanceData = <?= json_encode($chartPerformance) ?>;
+const expenseData = <?= json_encode(array_map(static fn($item) => (float)$item['value'], $expenseBreakdown)) ?>;
+const expenseLabels = <?= json_encode(array_map(static fn($item) => $item['label'], $expenseBreakdown)) ?>;
 const budget = <?= (float)$project['inital_budget'] ?>;
 
-const labels   = indicators.map(i => i.date);
-const realData = indicators.map(i => i.real);
-const budgetLine = indicators.map(() => budget);
+const financeLabels = financeData.map(i => i.date);
+const realData = financeData.map(i => i.real);
+const budgetLine = financeData.map(() => budget);
 
-const ctx = document.getElementById('financeChart');
-if (ctx) {
-  new Chart(ctx, {
+const financeCtx = document.getElementById('financeChart');
+if (financeCtx) {
+  new Chart(financeCtx, {
     type: 'line',
     data: {
-      labels,
+      labels: financeLabels,
       datasets: [
         {
           label: 'Coût réel cumulé (Ar)',
@@ -141,6 +174,63 @@ if (ctx) {
         x: { ticks: { color: 'rgba(237,232,227,0.6)', font: { size: 11 } } },
         y: { ticks: { color: 'rgba(237,232,227,0.6)', font: { size: 11 }, callback: v => v.toLocaleString() + ' Ar' } }
       }
+    }
+  });
+}
+
+const performanceCtx = document.getElementById('performanceChart');
+if (performanceCtx && performanceData.length) {
+  new Chart(performanceCtx, {
+    type: 'line',
+    data: {
+      labels: performanceData.map(i => i.date),
+      datasets: [
+        {
+          label: 'Profit estimé (Ar)',
+          data: performanceData.map(i => i.profit),
+          borderColor: '#C47A6A',
+          backgroundColor: 'rgba(196,122,106,0.15)',
+          fill: true,
+          tension: 0.3,
+        },
+        {
+          label: 'Animaux vivants',
+          data: performanceData.map(i => i.alive),
+          borderColor: '#6C9BD1',
+          pointRadius: 2,
+          tension: 0.3,
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: true, labels: { color: 'rgba(237,232,227,0.8)' } } },
+      scales: {
+        x: { ticks: { color: 'rgba(237,232,227,0.6)', font: { size: 11 } } },
+        y: { ticks: { color: 'rgba(237,232,227,0.6)', font: { size: 11 } } }
+      }
+    }
+  });
+}
+
+const expenseCtx = document.getElementById('expenseChart');
+if (expenseCtx) {
+  new Chart(expenseCtx, {
+    type: 'doughnut',
+    data: {
+      labels: expenseLabels,
+      datasets: [{
+        data: expenseData,
+        backgroundColor: ['#C47A6A', '#6C9BD1', '#5B8266'],
+        borderColor: 'rgba(28,26,25,0.9)',
+        borderWidth: 2,
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } }
     }
   });
 }

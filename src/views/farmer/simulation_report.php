@@ -57,7 +57,7 @@
     </div>
   <?php endif; ?>
 
-  <?php if ($project['status'] === 'draft'): ?>
+  <?php if ($project_status === \App\Core\Enums::STATUS_NOT_STARTED): ?>
     <div class="fm__panel fm__panel--full fm__validate-box">
       <h3>Prêt à démarrer ?</h3>
       <p>Valider ce projet passera son statut de <strong>Brouillon</strong> à <strong>Actif</strong>,

@@ -736,6 +736,207 @@ body {
     transform: translateY(-2px);
 }
 
+/* ── Forum ── */
+.forum-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 1.1rem 0 1.25rem;
+}
+
+.forum-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.45rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    color: var(--gray);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.forum-list {
+    list-style: none;
+    display: grid;
+    gap: 1rem;
+}
+
+.forum-card {
+    background: linear-gradient(135deg, #fffdfb 0%, #fff7f2 100%);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.15rem 1.25rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.forum-card__type {
+    display: inline-flex;
+    align-self: flex-start;
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    background: rgba(122, 32, 32, 0.1);
+    color: var(--red-dark);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.forum-card__title {
+    color: var(--brown-deep);
+    font-size: 1.05rem;
+    line-height: 1.45;
+}
+
+.forum-card__excerpt,
+.forum-card__meta {
+    color: var(--gray);
+    line-height: 1.65;
+    font-size: 0.95rem;
+}
+
+.forum-card__meta {
+    font-size: 0.82rem;
+}
+
+.forum-card__link {
+    margin-top: auto;
+    color: var(--red-dark);
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.forum-card__link:hover {
+    color: var(--red-deeper);
+}
+
+.forum-thread {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 1.25rem;
+    box-shadow: var(--shadow);
+}
+
+.forum-thread__header {
+    margin-bottom: 0.8rem;
+}
+
+.forum-thread__list {
+    display: grid;
+    gap: 0.9rem;
+}
+
+.forum-post {
+    background: var(--beige-light);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1rem 1.05rem;
+}
+
+.forum-post strong {
+    color: var(--brown-deep);
+}
+
+.forum-post p {
+    margin-top: 0.4rem;
+    color: var(--gray);
+    line-height: 1.7;
+}
+
+.forum-form {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 1.25rem;
+    box-shadow: var(--shadow);
+    display: grid;
+    gap: 1rem;
+}
+
+.forum-field {
+    display: grid;
+    gap: 0.45rem;
+}
+
+.forum-label {
+    color: var(--brown-deep);
+    font-weight: 700;
+    font-size: 0.92rem;
+}
+
+.forum-input,
+.forum-textarea {
+    width: 100%;
+    border: 1px solid #d9c8bc;
+    border-radius: 14px;
+    padding: 0.8rem 1rem;
+    font: inherit;
+    color: var(--brown-deep);
+    background: var(--beige-light);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.forum-input::placeholder,
+.forum-textarea::placeholder {
+    color: #a28a7a;
+}
+
+.forum-input:focus,
+.forum-textarea:focus {
+    outline: none;
+    border-color: var(--red-dark);
+    box-shadow: 0 0 0 4px rgba(122, 32, 32, 0.12);
+    background: var(--white);
+}
+
+.forum-textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.forum-actions {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    margin-top: 0.25rem;
+}
+
+.forum-empty {
+    padding: 1rem 1.2rem;
+    border: 1px dashed var(--border);
+    border-radius: 16px;
+    text-align: center;
+    color: var(--gray);
+    background: var(--beige-light);
+}
+
+.forum-callout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.9rem;
+    margin: 0 0 1.1rem;
+    padding: 0.95rem 1.1rem;
+    border: 1px solid rgba(122, 32, 32, 0.16);
+    border-radius: 16px;
+    background: linear-gradient(90deg, rgba(122, 32, 32, 0.08), rgba(240, 207, 197, 0.2));
+    color: var(--brown-deep);
+}
+
+.forum-callout p {
+    margin: 0;
+    font-weight: 600;
+}
+
 /* ── Responsive ── */
 @media (max-width: 900px) {
     .hero {
@@ -772,6 +973,16 @@ body {
     .hero__btn {
         width: 100%;
         justify-content: center;
+    }
+
+    .forum-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .forum-input,
+    .forum-textarea {
+        font-size: 1rem;
     }
 }
 /* ── WELCOME ── */

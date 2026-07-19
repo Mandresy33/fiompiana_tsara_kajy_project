@@ -148,6 +148,11 @@
 .fm__panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
 .fm__panel-title { font-weight: bold; }
 .fm__chart-wrap { height: 280px; position: relative; }
+.fm__chart-wrap--donut { height: 220px; }
+.fm__chart-grid { display: grid; grid-template-columns: minmax(220px, 260px) 1fr; gap: 1rem; align-items: center; }
+.fm__chart-legend { display: grid; gap: 0.7rem; }
+.fm__legend-item { display: flex; align-items: center; gap: 0.6rem; color: var(--fm-text-dim); font-size: 0.9rem; }
+.fm__legend-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
 .fm__empty { color: var(--fm-text-dim); text-align: center; padding: 2rem 0; }
 
 /* ── Table ── */
@@ -208,4 +213,5 @@
     .farmer-layout { flex-direction: column; }
     .fm-sidebar { width: 100%; }
     .fm__form-grid { grid-template-columns: 1fr; }
+    .fm__chart-grid { grid-template-columns: 1fr; }
 }
