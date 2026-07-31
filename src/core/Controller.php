@@ -15,6 +15,7 @@ class Controller
         'store'       => ['header_store.php',       'footer_supplier.php'],
         'farmer'      => ['header_farmer.php',      'footer_farmer.php'],
         'client'      => ['header_client.php',      'footer_farmer.php'],
+        'admin'       => ['header_admin.php',       'footer_farmer.php'],
         'marketplace' => ['header_marketplace.php', 'footer.php'],
     ];
 

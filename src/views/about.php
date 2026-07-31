@@ -13,7 +13,7 @@
     <div class="section__header">
         <div>
             <p class="section__label"><?= htmlspecialchars($mission_title, ENT_QUOTES, 'UTF-8') ?></p>
-            <h2 id="mission-heading" class="section__title">Ireo zavatra<br>ataonay</h2>
+            <h2 id="mission-heading" class="section__title">Ce que<br>nous faisons</h2>
         </div>
     </div>
  
@@ -36,7 +36,7 @@
         <div class="section__header">
             <div>
                 <p class="section__label"><?= htmlspecialchars($vision_title, ENT_QUOTES, 'UTF-8') ?></p>
-                <h2 id="vision-heading" class="section__title">Ny tanjona<br>ho tratrarina</h2>
+                <h2 id="vision-heading" class="section__title">Nos objectifs<br>à atteindre</h2>
             </div>
         </div>
  

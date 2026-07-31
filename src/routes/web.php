@@ -48,7 +48,25 @@ $router->post('/store/{id}/orders/{oid}/paid',       'StoreController@markPaid')
  
 // Clients & notifications
 $router->get('/store/{id}/clients',                  'StoreController@clients');
+$router->post('/store/{id}/clients/new',             'StoreController@createClient');
+$router->post('/store/{id}/clients/{cid}/edit',      'StoreController@updateClient');
+$router->post('/store/{id}/clients/{cid}/delete',    'StoreController@deleteClient');
 $router->post('/store/{id}/clients/notify',          'StoreController@sendNotification');
+
+// ═══════════════════════════════════════════════════════
+// ESPACE ADMINISTRATEUR
+// ═══════════════════════════════════════════════════════
+$router->get('/admin/dashboard',                         'AdminController@dashboard');
+$router->get('/admin/users',                             'AdminController@users');
+$router->post('/admin/users/{id}/toggle-status',         'AdminController@toggleUserStatus');
+$router->post('/admin/users/{id}/delete',                'AdminController@deleteUser');
+
+$router->get('/admin/trainings',                         'AdminController@trainings');
+$router->get('/admin/trainings/new',                     'AdminController@newTraining');
+$router->post('/admin/trainings/new',                    'AdminController@createTraining');
+$router->get('/admin/trainings/{id}/edit',               'AdminController@editTraining');
+$router->post('/admin/trainings/{id}/edit',              'AdminController@updateTraining');
+$router->post('/admin/trainings/{id}/delete',            'AdminController@deleteTraining');
 
 // ═══════════════════════════════════════════════════════
 // ESPACE ÉLEVEUR — Gestion de projet & simulation

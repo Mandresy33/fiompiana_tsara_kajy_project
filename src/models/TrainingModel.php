@@ -12,7 +12,7 @@ class TrainingModel extends Model
             SELECT t.*, lt.wording AS livestock_type_name
             FROM trainings t
             JOIN livestocktypes lt ON lt.id = t."liveStockType_id"
-            ORDER BY t.title ASC
+            ORDER BY t.id DESC
         ');
         return $stmt->fetchAll(\PDO::FETCH_ASSOC);
     }
@@ -41,5 +41,45 @@ class TrainingModel extends Model
         ');
         $stmt->execute(['type_id' => $livestockTypeId]);
         return $stmt->fetchAll(\PDO::FETCH_ASSOC);
+    }
+
+    /** Crée une nouvelle formation / guide */
+    public function create(int $livestockTypeId, string $title, string $content, ?string $category = null): int
+    {
+        $stmt = $this->db->getPdo()->prepare('
+            INSERT INTO trainings ("liveStockType_id", title, content, category)
+            VALUES (:type_id, :title, :content, :category)
+        ');
+        $stmt->execute([
+            'type_id'  => $livestockTypeId,
+            'title'    => $title,
+            'content'  => $content,
+            'category' => $category ?: null,
+        ]);
+        return (int)$this->db->getPdo()->lastInsertId();
+    }
+
+    /** Modifie une formation / guide existante */
+    public function update(int $id, int $livestockTypeId, string $title, string $content, ?string $category = null): bool
+    {
+        $stmt = $this->db->getPdo()->prepare('
+            UPDATE trainings
+            SET "liveStockType_id" = :type_id, title = :title, content = :content, category = :category
+            WHERE id = :id
+        ');
+        return $stmt->execute([
+            'id'       => $id,
+            'type_id'  => $livestockTypeId,
+            'title'    => $title,
+            'content'  => $content,
+            'category' => $category ?: null,
+        ]);
+    }
+
+    /** Supprime une formation / guide */
+    public function delete(int $id): bool
+    {
+        $stmt = $this->db->getPdo()->prepare('DELETE FROM trainings WHERE id = :id');
+        return $stmt->execute(['id' => $id]);
     }
 }

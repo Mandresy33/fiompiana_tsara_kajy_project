@@ -51,6 +51,7 @@ class AuthController extends Controller
 
         // 5. Rediriger vers l'accueil
         $destination = match($_SESSION['user_account_type']) {
+            'admin'    => '/admin/dashboard',
             'supplier' => '/supplier/dashboard',
             'farmer'   => '/farmer/projects',
             'client'   => '/client/demands',
@@ -91,7 +92,7 @@ class AuthController extends Controller
         $password     = trim($_POST['password']     ?? '');
         $account_type = trim($_POST['account_type'] ?? '');
         $localisation = trim($_POST['localisation'] ?? '');
-        $language     = trim($_POST['language']     ?? 'en');
+        $language     = 'fr'; // Plateforme entièrement en français
         $land_area          = trim($_POST['land_area']          ?? '');
         $year_of_experience = trim($_POST['year_of_experience'] ?? '');
         $client_type        = trim($_POST['client_type']        ?? '');
@@ -151,6 +152,7 @@ class AuthController extends Controller
             $this->render('auth/register_success', [
                 'title'    => 'Compte créé',
                 'firstname' => $firstname,
+                'account_type' => $account_type,
             ], 'auth');
         } else {
             $this->render('auth/register', [

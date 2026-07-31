@@ -8,7 +8,7 @@
   <!-- ── Titre page ── -->
   <div class="st__head">
     <div>
-      <p class="st__eyebrow">Dashboard</p>
+      <p class="st__eyebrow">Tableau de bord</p>
       <h2 class="st__pagetitle"><?= htmlspecialchars($store['name']) ?></h2>
     </div>
     <a href="/store/<?= $store['id'] ?>/products/new" class="st__cta">

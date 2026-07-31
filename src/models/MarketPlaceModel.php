@@ -218,6 +218,7 @@ class MarketPlaceModel extends Model
                 }
             }
 
+            (new StoreClientModel())->ensureStoreClientForUser($storeId, $userId);
             $pdo->commit();
             return $orderId;
 

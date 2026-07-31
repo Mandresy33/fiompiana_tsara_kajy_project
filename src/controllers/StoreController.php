@@ -241,13 +241,68 @@ class StoreController extends Controller
     // ─────────────────────────────────────
     public function clients(string $id): void
     {
-        $store   = $this->requireStore($id);
-        $clients = (new OrderModel())->getClients((int)$id);
+        $store       = $this->requireStore($id);
+        $clientModel = new \App\Models\StoreClientModel();
+        $clients     = $clientModel->getByStore((int)$id);
 
         $this->render('store/clients', array_merge($this->base($store, 'clients'), [
             'title'   => 'Clients — ' . $store['name'],
             'clients' => $clients,
+            'error'   => $_GET['error'] ?? null,
+            'success' => $_GET['success'] ?? null,
         ]), 'store');
+    }
+
+    public function createClient(string $id): void
+    {
+        $this->requireStore($id);
+        $name    = trim($_POST['name']    ?? '');
+        $email   = trim($_POST['email']   ?? '');
+        $phone   = trim($_POST['phone']   ?? '');
+        $address = trim($_POST['address'] ?? '');
+        $notes   = trim($_POST['notes']   ?? '');
+
+        if (!$name) {
+            header('Location: /store/' . $id . '/clients?error=' . urlencode('Le nom du client est obligatoire.'));
+            exit;
+        }
+
+        $clientModel = new \App\Models\StoreClientModel();
+        $clientModel->create((int)$id, $name, $email, $phone, $address, $notes);
+
+        header('Location: /store/' . $id . '/clients?success=' . urlencode('Client ajouté avec succès.'));
+        exit;
+    }
+
+    public function updateClient(string $id, string $cid): void
+    {
+        $this->requireStore($id);
+        $name    = trim($_POST['name']    ?? '');
+        $email   = trim($_POST['email']   ?? '');
+        $phone   = trim($_POST['phone']   ?? '');
+        $address = trim($_POST['address'] ?? '');
+        $notes   = trim($_POST['notes']   ?? '');
+
+        if (!$name) {
+            header('Location: /store/' . $id . '/clients?error=' . urlencode('Le nom du client est obligatoire.'));
+            exit;
+        }
+
+        $clientModel = new \App\Models\StoreClientModel();
+        $clientModel->update((int)$cid, (int)$id, $name, $email, $phone, $address, $notes);
+
+        header('Location: /store/' . $id . '/clients?success=' . urlencode('Client mis à jour.'));
+        exit;
+    }
+
+    public function deleteClient(string $id, string $cid): void
+    {
+        $this->requireStore($id);
+        $clientModel = new \App\Models\StoreClientModel();
+        $clientModel->delete((int)$cid, (int)$id);
+
+        header('Location: /store/' . $id . '/clients?success=' . urlencode('Client supprimé.'));
+        exit;
     }
 
     public function sendNotification(string $id): void
@@ -260,6 +315,7 @@ class StoreController extends Controller
         if ($message && !empty($userIds)) {
             (new NotificationModel())->sendToMany($userIds, $message);
         }
-        header('Location: /store/' . $id . '/clients'); exit;
+        header('Location: /store/' . $id . '/clients?success=' . urlencode('Notification envoyée.'));
+        exit;
     }
 }

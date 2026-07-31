@@ -12,10 +12,10 @@
 ══════════════════════════════ -->
 <section class="proj-hero">
 
-    <div class="proj-hero__bg-text" aria-hidden="true">TETIKASA</div>
+    <div class="proj-hero__bg-text" aria-hidden="true">PROJET</div>
 
     <div class="proj-hero__inner">
-        <span class="proj-hero__eyebrow">Fiompiana tsara kajy &mdash; Platform</span>
+        <span class="proj-hero__eyebrow">Fiompiana Tsara Kajy &mdash; Plateforme Numérique</span>
         <h1 class="proj-hero__title"><?= htmlspecialchars($title) ?></h1>
         <p  class="proj-hero__desc"><?= htmlspecialchars($description) ?></p>
     </div>
@@ -32,7 +32,7 @@
      INTRO PLATEFORME
 ══════════════════════════════ -->
 <div class="proj-intro">
-    <p class="proj-intro__label">Ny sampana telo</p>
+    <p class="proj-intro__label">Les trois modules</p>
     <div class="proj-intro__line"></div>
 </div>
 
@@ -48,13 +48,13 @@
             <div class="proj-module__num" aria-hidden="true">01</div>
         </div>
         <div class="proj-module__content">
-            <span class="proj-module__tag">Sampana 01</span>
+            <span class="proj-module__tag">Module 01</span>
             <h2 class="proj-module__title"><?= htmlspecialchars($first_module_title) ?></h2>
             <p  class="proj-module__desc"><?= htmlspecialchars($first_module_desc) ?></p>
             <div class="proj-module__features">
-                <span>Fiompiana maoderina</span>
-                <span>Mangarahara</span>
-                <span>Tombony betsaka</span>
+                <span>Élevage moderne</span>
+                <span>Gestion transparente</span>
+                <span>Rentabilité maximisée</span>
             </div>
         </div>
     </article>
@@ -62,16 +62,16 @@
     <!-- MODULE 2 — e-varotra (fond sombre, image droite) -->
     <article class="proj-module proj-module--dark proj-module--img-right">
         <div class="proj-module__content">
-            <span class="proj-module__tag">Sampana 02</span>
+            <span class="proj-module__tag">Module 02</span>
             <h2 class="proj-module__title"><?= htmlspecialchars($second_module_title) ?></h2>
             <p  class="proj-module__desc"><?= htmlspecialchars($second_module_desc) ?></p>
             <div class="proj-module__features">
-                <span>Fitaovana fiompiana</span>
-                <span>Mpivarotra voamarina</span>
-                <span>Vidim-barotra marina</span>
+                <span>Équipements d'élevage</span>
+                <span>Fournisseurs vérifiés</span>
+                <span>Prix compétitifs</span>
             </div>
             <div class="proj-module__cta" style="margin-top:1.5rem;">
-                <a href="/marketplace" class="proj-cta__btn proj-cta__btn--primary">Hijery ny Marketplace</a>
+                <a href="/marketplace" class="proj-cta__btn proj-cta__btn--primary">Découvrir la Marketplace</a>
             </div>
         </div>
         <div class="proj-module__visual"
@@ -87,13 +87,13 @@
             <div class="proj-module__num" aria-hidden="true">03</div>
         </div>
         <div class="proj-module__content">
-            <span class="proj-module__tag">Sampana 03</span>
+            <span class="proj-module__tag">Module 03</span>
             <h2 class="proj-module__title"><?= htmlspecialchars($third_module_title) ?></h2>
             <p  class="proj-module__desc"><?= htmlspecialchars($third_module_desc) ?></p>
             <div class="proj-module__features">
-                <span>Vokatra mivantana</span>
-                <span>Mpiompy voamarina</span>
-                <span>Vidim-bidy marina</span>
+                <span>Produits directs producteurs</span>
+                <span>Éleveurs certifiés</span>
+                <span>Prix justes & transparents</span>
             </div>
         </div>
     </article>
@@ -105,12 +105,12 @@
 ══════════════════════════════ -->
 <section class="proj-cta">
     <div class="proj-cta__inner">
-        <h2 class="proj-cta__title">Vonona ve ianao?</h2>
-        <p  class="proj-cta__sub">Midira amin'ny fiompiana tsara kajy ary ampiasao ny platform androany</p>
+        <h2 class="proj-cta__title">Prêt à vous lancer ?</h2>
+        <p  class="proj-cta__sub">Rejoignez la plateforme Fiompiana Tsara Kajy et accélérez votre activité d'élevage</p>
         <div class="proj-cta__actions">
-            <a href="/register" class="proj-cta__btn proj-cta__btn--primary">Hamorona kaonty</a>
-            <a href="/marketplace" class="proj-cta__btn proj-cta__btn--primary">Hijery ny Marketplace</a>
-            <a href="/about"  class="proj-cta__btn proj-cta__btn--ghost">Mifandraisa aminay</a>
+            <a href="/register" class="proj-cta__btn proj-cta__btn--primary">Créer un compte</a>
+            <a href="/marketplace" class="proj-cta__btn proj-cta__btn--primary">Explorer la Marketplace</a>
+            <a href="/about"  class="proj-cta__btn proj-cta__btn--ghost">En savoir plus sur nous</a>
         </div>
     </div>
 </section>
