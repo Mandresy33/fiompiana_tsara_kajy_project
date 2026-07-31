@@ -50,6 +50,31 @@
     </div>
   </div>
 
+  <!-- Budget consommé -->
+  <div class="fm__panel fm__panel--full">
+    <div class="fm__panel-head">
+      <span class="fm__panel-title">Budget consommé</span>
+    </div>
+    <div class="fm__budget-bar">
+      <div class="fm__budget-bar-track">
+        <div class="fm__budget-bar-fill <?= $budgetRatio > 100 ? 'fm__budget-bar-fill--over' : '' ?>"
+             style="width: <?= min(100, $budgetRatio) ?>%;"></div>
+      </div>
+      <span class="fm__budget-bar-label"><?= $budgetRatio ?>%</span>
+    </div>
+    <p class="fm__chart-caption">
+      <?= number_format($budgetConsumed, 0, ',', ' ') ?> Ar dépensés sur
+      <?= number_format($budgetInitial, 0, ',', ' ') ?> Ar prévus au départ.
+      <?php if ($budgetRatio > 100): ?>
+        Le budget initial est dépassé — surveillez les prochaines dépenses de près.
+      <?php elseif ($budgetRatio >= 80): ?>
+        Le budget est bientôt épuisé, il reste peu de marge avant la vente.
+      <?php else: ?>
+        La consommation du budget reste sous contrôle pour l'instant.
+      <?php endif; ?>
+    </p>
+  </div>
+
   <!-- Courbe financière -->
   <div class="fm__panel fm__panel--full">
     <div class="fm__panel-head">
@@ -58,6 +83,11 @@
     <div class="fm__chart-wrap">
       <canvas id="financeChart"></canvas>
     </div>
+    <p class="fm__chart-caption">
+      La courbe orange montre comment le coût réel s'accumule au fil des jours de suivi ;
+      la ligne verte en pointillés est votre budget initial. Si la courbe orange dépasse
+      la ligne verte, le projet coûte plus cher que prévu.
+    </p>
   </div>
 
   <div class="fm__panel fm__panel--full">
@@ -67,6 +97,25 @@
     <div class="fm__chart-wrap">
       <canvas id="performanceChart"></canvas>
     </div>
+    <p class="fm__chart-caption">
+      La courbe orange suit le profit estimé à chaque recalcul ; la courbe bleue suit le
+      nombre d'animaux encore vivants. Un profit qui baisse en même temps que les animaux
+      vivants signale souvent un problème de mortalité ou de coût d'alimentation.
+    </p>
+  </div>
+
+  <div class="fm__panel fm__panel--full">
+    <div class="fm__panel-head">
+      <span class="fm__panel-title">Mortalité journalière</span>
+    </div>
+    <div class="fm__chart-wrap">
+      <canvas id="mortalityChart"></canvas>
+    </div>
+    <p class="fm__chart-caption">
+      Chaque barre représente le nombre d'animaux perdus lors d'une saisie de suivi
+      journalier. Des barres qui grandissent d'un coup peuvent indiquer un problème
+      sanitaire à vérifier rapidement (voir les alertes du projet).
+    </p>
   </div>
 
   <div class="fm__panel fm__panel--full">
@@ -87,6 +136,11 @@
         <?php endforeach; ?>
       </div>
     </div>
+    <p class="fm__chart-caption">
+      Ce donut compare trois grands postes de dépense estimés : l'alimentation des animaux,
+      les dépenses additionnelles saisies au suivi journalier, et le coût d'acquisition
+      initial des animaux. La plus grande part indique où se concentre votre budget.
+    </p>
   </div>
 
   <!-- Historique des mesures -->
@@ -118,6 +172,10 @@
   <div class="fm__form-actions">
     <?php if ($project_status === \App\Core\Enums::STATUS_NOT_STARTED): ?>
       <a href="/farmer/projects/<?= $project['id'] ?>/simulation" class="fm__cta">Démarrer le projet →</a>
+    <?php elseif ($project_status === \App\Core\Enums::STATUS_SUSPENDED): ?>
+      <form method="POST" action="/farmer/projects/<?= $project['id'] ?>/resume">
+        <button type="submit" class="fm__cta">Reprendre le projet</button>
+      </form>
     <?php else: ?>
       <a href="/farmer/projects/<?= $project['id'] ?>/monitoring" class="fm__cta">Suivi journalier →</a>
     <?php endif; ?>
@@ -125,8 +183,32 @@
       <a href="/farmer/projects/<?= $project['id'] ?>/cancel" class="fm__btn-ghost">Annuler le projet</a>
     <?php endif; ?>
   </div>
-
 </div>
+
+<style>
+.fm__chart-caption{
+    margin: .75rem 0 0;
+    font-size: .85rem;
+    line-height: 1.5;
+    color: rgba(237,232,227,0.65);
+}
+.fm__budget-bar{ display: flex; align-items: center; gap: .9rem; }
+.fm__budget-bar-track{
+    flex: 1;
+    height: 14px;
+    border-radius: 999px;
+    background: rgba(237,232,227,0.12);
+    overflow: hidden;
+}
+.fm__budget-bar-fill{
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #5B8266, #6C9BD1);
+    transition: width .3s ease;
+}
+.fm__budget-bar-fill--over{ background: linear-gradient(90deg, #C47A6A, #b64d4d); }
+.fm__budget-bar-label{ font-weight: 700; font-size: .95rem; min-width: 3.5ch; text-align: right; }
+</style>
 
 <?php if (!empty($indicators)): ?>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
@@ -209,6 +291,34 @@ if (performanceCtx && performanceData.length) {
       scales: {
         x: { ticks: { color: 'rgba(237,232,227,0.6)', font: { size: 11 } } },
         y: { ticks: { color: 'rgba(237,232,227,0.6)', font: { size: 11 } } }
+      }
+    }
+  });
+}
+
+const mortalityData = <?= json_encode($chartMortality) ?>;
+const mortalityCtx = document.getElementById('mortalityChart');
+if (mortalityCtx && mortalityData.length) {
+  new Chart(mortalityCtx, {
+    type: 'bar',
+    data: {
+      labels: mortalityData.map(i => i.date),
+      datasets: [
+        {
+          label: 'Animaux perdus',
+          data: mortalityData.map(i => i.mortality),
+          backgroundColor: 'rgba(196,122,106,0.75)',
+          borderRadius: 4,
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { color: 'rgba(237,232,227,0.6)', font: { size: 11 } } },
+        y: { beginAtZero: true, ticks: { color: 'rgba(237,232,227,0.6)', font: { size: 11 }, precision: 0 } }
       }
     }
   });

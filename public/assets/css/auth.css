@@ -1,0 +1,248 @@
+/* ============================================================
+   assets/css/auth.css
+   Design des pages d'authentification (connexion / inscription)
+   Un seul fichier stylise les deux vues : .login__* (login.php)
+   et .reg__* (register.php) partagent le même langage visuel.
+   ============================================================ */
+
+:root{
+    --auth-bg-1: #fbf6ee;
+    --auth-bg-2: #f3e6d3;
+    --auth-ink: #2c241c;
+    --auth-muted: #8a7c6a;
+    --auth-border: #e7dcc9;
+    --auth-accent: #c8763a;
+    --auth-accent-dark: #a85f2b;
+    --auth-danger: #b64d4d;
+    --auth-danger-bg: #fbeaea;
+    --auth-radius: 16px;
+    --auth-shadow: 0 20px 45px -20px rgba(44, 36, 28, .25);
+}
+
+.body--auth{
+    min-height: 100vh;
+    margin: 0;
+    background:
+        radial-gradient(1200px 600px at 100% -10%, var(--auth-bg-2), transparent),
+        radial-gradient(900px 500px at -10% 110%, #efe1cd, transparent),
+        var(--auth-bg-1);
+    font-family: 'Candal', system-ui, -apple-system, sans-serif;
+    color: var(--auth-ink);
+}
+
+/* ---------- header ---------- */
+.header-auth{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 1.5rem clamp(1.25rem, 5vw, 3rem) 0;
+}
+.header-auth__logo{
+    font-family: 'Cherish', 'Dancing Script', cursive;
+    font-size: 1.6rem;
+    color: var(--auth-accent-dark);
+    text-decoration: none;
+    letter-spacing: .02em;
+}
+.header-auth__market-link{
+    font-family: system-ui, sans-serif;
+    font-size: .82rem;
+    font-weight: 600;
+    color: var(--auth-accent-dark);
+    text-decoration: none;
+    border: 1px solid var(--auth-accent);
+    border-radius: 999px;
+    padding: .5rem 1.1rem;
+    transition: background .15s ease, color .15s ease, box-shadow .15s ease;
+}
+.header-auth__market-link:hover{
+    background: var(--auth-accent);
+    color: #fff;
+    box-shadow: 0 8px 18px -8px rgba(200, 118, 58, .55);
+}
+
+/* ---------- carte centrale (login + register) ---------- */
+.login__main, .reg__main{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(1.5rem, 6vw, 4rem) 1.25rem;
+}
+
+.login, .reg{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.login__card, .reg__card{
+    width: 100%;
+    max-width: 420px;
+    background: #fffdfa;
+    border: 1px solid var(--auth-border);
+    border-radius: var(--auth-radius);
+    box-shadow: var(--auth-shadow);
+    padding: clamp(1.75rem, 5vw, 2.75rem) clamp(1.5rem, 5vw, 2.5rem);
+    position: relative;
+    overflow: hidden;
+}
+.reg__card{ max-width: 640px; }
+
+/* liseré décoratif en haut de carte, sans image ni emoji */
+.login__card::before, .reg__card::before{
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--auth-accent), #e0a469);
+}
+
+.login__title, .reg__title{
+    font-family: 'Cherish', 'Dancing Script', cursive;
+    font-size: 2.1rem;
+    text-align: center;
+    margin: .25rem 0 0;
+    color: var(--auth-accent-dark);
+}
+.login__title-line, .reg__title-line{
+    width: 56px;
+    height: 3px;
+    margin: .6rem auto 1.6rem;
+    border-radius: 999px;
+    background: var(--auth-accent);
+    opacity: .55;
+}
+
+.login__subtitle{
+    text-align: center;
+    font-family: system-ui, sans-serif;
+    font-size: .9rem;
+    color: var(--auth-muted);
+    margin: -1rem 0 1.6rem;
+}
+
+/* ---------- messages d'erreur ---------- */
+.login__error, .reg__error{
+    font-family: system-ui, sans-serif;
+    font-size: .88rem;
+    background: var(--auth-danger-bg);
+    color: var(--auth-danger);
+    border: 1px solid #f0caca;
+    border-radius: 10px;
+    padding: .7rem .9rem;
+    margin-bottom: 1.25rem;
+}
+
+/* ---------- champs ---------- */
+.login__form, .reg__form{ display: flex; flex-direction: column; gap: 1.1rem; }
+
+.login__field-label, .reg__field-label{
+    display: block;
+    font-family: system-ui, sans-serif;
+    font-size: .78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--auth-muted);
+    margin-bottom: .35rem;
+}
+
+.login__field{
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    background: #fff;
+    border: 1px solid var(--auth-border);
+    border-radius: 10px;
+    padding: .2rem .9rem;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+.login__field:focus-within{
+    border-color: var(--auth-accent);
+    box-shadow: 0 0 0 3px rgba(200, 118, 58, .15);
+}
+.login__field-icon{
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    color: var(--auth-muted);
+    display: flex;
+}
+.login__field-icon svg{ width: 100%; height: 100%; }
+.login__field:focus-within .login__field-icon{ color: var(--auth-accent); }
+
+.login__field input,
+.reg__field input,
+.reg__field select{
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: system-ui, sans-serif;
+    font-size: .95rem;
+    color: var(--auth-ink);
+    padding: .75rem 0;
+    min-width: 0;
+}
+.login__field input::placeholder,
+.reg__field input::placeholder{ color: #b8ab98; }
+
+/* champs bruts de register.php (non regroupés en .login__field) —
+   même traitement visuel pour rester uniforme sans réécrire le formulaire */
+.reg__field{
+    background: #fff;
+    border: 1px solid var(--auth-border);
+    border-radius: 10px;
+    padding: .1rem .9rem;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+.reg__field:focus-within{
+    border-color: var(--auth-accent);
+    box-shadow: 0 0 0 3px rgba(200, 118, 58, .15);
+}
+.reg__row{ display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+@media (max-width: 480px){ .reg__row{ grid-template-columns: 1fr; } }
+
+/* ---------- bouton principal ---------- */
+.login__btn, .reg__btn{
+    font-family: system-ui, sans-serif;
+    font-weight: 700;
+    font-size: .95rem;
+    letter-spacing: .02em;
+    color: #fff;
+    background: linear-gradient(135deg, var(--auth-accent), var(--auth-accent-dark));
+    border: none;
+    border-radius: 10px;
+    padding: .85rem 1rem;
+    cursor: pointer;
+    transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+    box-shadow: 0 10px 22px -12px rgba(168, 95, 43, .65);
+}
+.login__btn:hover, .reg__btn:hover{ filter: brightness(1.05); box-shadow: 0 14px 26px -12px rgba(168, 95, 43, .75); }
+.login__btn:active, .reg__btn:active{ transform: translateY(1px); }
+
+/* ---------- pied de carte ---------- */
+.login__register, .reg__register{
+    text-align: center;
+    font-family: system-ui, sans-serif;
+    font-size: .88rem;
+    color: var(--auth-muted);
+    margin: 1.5rem 0 0;
+}
+.login__register a, .reg__register a{
+    color: var(--auth-accent-dark);
+    font-weight: 700;
+    text-decoration: none;
+}
+.login__register a:hover, .reg__register a:hover{ text-decoration: underline; }
+
+/* ---------- footer ---------- */
+.footer-auth{ text-align: center; padding: 1.5rem 1rem 2rem; }
+.footer-auth__copy{
+    font-family: system-ui, sans-serif;
+    font-size: .78rem;
+    color: var(--auth-muted);
+    margin: 0;
+}

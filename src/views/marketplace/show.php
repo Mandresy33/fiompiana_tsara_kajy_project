@@ -5,9 +5,24 @@
             <h1><?= htmlspecialchars($store['name']) ?></h1>
             <p class="market-show__lead">Découvrez les produits disponibles chez ce fournisseur et passez votre commande en quelques clics.</p>
             <div class="market-show__meta">
-                <div class="market-show__meta-item">📍 <?= htmlspecialchars($store['localisation']) ?></div>
-                <div class="market-show__meta-item">👨‍🌾 <?= htmlspecialchars($store['supplier_firstname'] . ' ' . $store['supplier_name']) ?></div>
-                <div class="market-show__meta-item">✉️ <a href="mailto:<?= htmlspecialchars($store['supplier_email']) ?>"><?= htmlspecialchars($store['supplier_email']) ?></a></div>
+                <div class="market-show__meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0z"/><circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    <?= htmlspecialchars($store['localisation']) ?>
+                </div>
+                <div class="market-show__meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>
+                    </svg>
+                    <?= htmlspecialchars($store['supplier_firstname'] . ' ' . $store['supplier_name']) ?>
+                </div>
+                <div class="market-show__meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>
+                    </svg>
+                    <a href="mailto:<?= htmlspecialchars($store['supplier_email']) ?>"><?= htmlspecialchars($store['supplier_email']) ?></a>
+                </div>
             </div>
             <?php if (!empty($store['description'])): ?>
                 <p class="market-show__description"><?= nl2br(htmlspecialchars($store['description'])) ?></p>
