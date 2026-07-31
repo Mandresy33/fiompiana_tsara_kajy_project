@@ -89,7 +89,7 @@
             <span class="fm-sidebar__label-text">Guide</span>
         </a>
 
-        <a href="/welcome" class="fm-sidebar__item">
+        <a href="/" class="fm-sidebar__item">
             <span class="fm-sidebar__icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="15 18 9 12 15 6"/>

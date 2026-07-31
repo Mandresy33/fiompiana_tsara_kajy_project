@@ -20,7 +20,7 @@ $spaceUrl    = match ($accountType) {
     'supplier' => '/supplier/dashboard',
     'farmer'   => '/farmer/projects',
     'client'   => '/client/demands',
-    default    => '/welcome',
+    default    => '/marketplace',
 };
 ?>
 

@@ -54,7 +54,7 @@ class AuthController extends Controller
             'supplier' => '/supplier/dashboard',
             'farmer'   => '/farmer/projects',
             'client'   => '/client/demands',
-            default    => '/welcome',
+            default    => '/marketplace',
         };
         header('Location: ' . $destination);
         exit;
@@ -159,20 +159,5 @@ class AuthController extends Controller
                 'old'   => $old,
             ], 'auth');
         }
-    }
-    public function welcome(): void
-    {
-        // Protéger la page : si pas connecté → retour login
-        if (empty($_SESSION['user_id'])) {
-            header('Location: /login');
-            exit;
-        }
-
-        $this->render('auth/welcome', [
-            'title'     => 'Bienvenue',
-            'name'      => $_SESSION['user_name']  ?? 'Utilisateur',
-            'email'     => $_SESSION['user_email'] ?? '',
-            'account_type' => $_SESSION['user_account_type'] ?? 'simple',
-        ], 'auth');
     }
 }

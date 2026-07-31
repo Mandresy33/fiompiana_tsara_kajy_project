@@ -148,6 +148,21 @@ class ProjectModel extends Model
         ]);
     }
 
+    /** Reprise d'un projet suspendu → Actif (la date de début n'est pas modifiée) */
+    public function resume(int $projectId): bool
+    {
+        $stmt = $this->db->getPdo()->prepare('
+            UPDATE livestockproject
+            SET status = :status
+            WHERE id = :id AND status = :suspended
+        ');
+        return $stmt->execute([
+            'status'    => Enums::STATUS_IN_PROGRESS,
+            'id'        => $projectId,
+            'suspended' => Enums::STATUS_SUSPENDED,
+        ]);
+    }
+
     /** Compte des projets par statut (petites cartes KPI sur P-04) */
     public function countByStatus(int $farmerId): array
     {

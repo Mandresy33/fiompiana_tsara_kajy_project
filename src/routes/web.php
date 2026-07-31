@@ -8,7 +8,6 @@ $router->get('/about', 'AboutController@index');
 $router->get('/project', 'HomeController@project');
 $router->post('/login', 'AuthController@store'); 
 $router->get('/logout', 'AuthController@logout');
-$router->get('/welcome', 'AuthController@welcome');
 $router->get('/register', 'AuthController@register');  
 $router->post('/register', 'AuthController@registerStore');
 $router->get('/supplier/dashboard', 'SupplierController@dashboard');
@@ -72,6 +71,7 @@ $router->post('/farmer/projects/{id}/validate',        'FarmerController@validat
 // P-08 — Annulation du projet
 $router->get('/farmer/projects/{id}/cancel',           'FarmerController@cancelConfirm');
 $router->post('/farmer/projects/{id}/cancel',          'FarmerController@cancelProject');
+$router->post('/farmer/projects/{id}/resume',          'FarmerController@resumeProject');
 
 // P-09 — Tableau de bord financier du projet
 $router->get('/farmer/projects/{id}',                  'FarmerController@dashboard');

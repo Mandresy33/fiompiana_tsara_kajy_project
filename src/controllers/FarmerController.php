@@ -267,6 +267,21 @@ class FarmerController extends Controller
         exit;
     }
 
+    /** Reprend un projet suspendu → repasse en cours (fonctionnalité manquante) */
+    public function resumeProject(string $id): void
+    {
+        $farmerId = $this->requireFarmer();
+        $project  = $this->requireProject($farmerId, $id);
+        $projectStatus = $this->normalizeProjectStatus((string)$project['status']);
+
+        if ($projectStatus === Enums::STATUS_SUSPENDED) {
+            (new ProjectModel())->resume((int)$id);
+        }
+
+        header('Location: /farmer/projects/' . $id);
+        exit;
+    }
+
     // ─────────────────────────────────────
     // P-09 — TABLEAU DE BORD FINANCIER
     // ─────────────────────────────────────
@@ -278,6 +293,7 @@ class FarmerController extends Controller
         $indicators = (new FinancialIndicatorModel())->getByProject((int)$id);
         $latest     = end($indicators) ?: null;
         $cumulative = (new DailyMonitoringModel())->getCumulativeStats((int)$id);
+        $monitorings = (new DailyMonitoringModel())->getByProject((int)$id);
         $projectStatus = $this->normalizeProjectStatus((string)$project['status']);
 
         $chartFinance = array_map(static fn($indicator) => [
@@ -291,12 +307,23 @@ class FarmerController extends Controller
             'alive'  => (int)$indicator['num_animal_alive'],
         ], $indicators);
 
+        // Mortalité par jour de suivi (ordre chronologique pour le graphique)
+        $chartMortality = array_map(static fn($m) => [
+            'date'      => date('d/m', strtotime($m['monitoringDate'])),
+            'mortality' => (int)$m['mortality_number'],
+        ], array_reverse($monitorings));
+
         $initialAnimalsEstimate = max(0, (int)($latest['num_animal_alive'] ?? 0) + (int)($cumulative['total_mortality'] ?? 0));
         $expenseBreakdown = [
             ['label' => 'Aliments', 'value' => max(0, (float)($cumulative['total_food_quantity'] ?? 0) * Enums::DEFAULT_FOOD_PRICE_PER_KG)],
             ['label' => 'Dépenses additionnelles', 'value' => max(0, (float)($cumulative['total_additional_expense'] ?? 0))],
             ['label' => 'Acquisition', 'value' => $initialAnimalsEstimate * Enums::DEFAULT_ACQUISITION_COST],
         ];
+
+        // Budget consommé (P-04/P-09) : sert à la barre de progression du dashboard
+        $budgetInitial  = (float)$project['inital_budget'];
+        $budgetConsumed = (float)($latest['real_total_cost'] ?? 0);
+        $budgetRatio    = $budgetInitial > 0 ? min(999, round(($budgetConsumed / $budgetInitial) * 100)) : 0;
 
         $this->render('farmer/dashboard', array_merge($this->base($farmerId, 'projects'), [
             'title'      => 'Dashboard — ' . $project['name'],
@@ -308,6 +335,10 @@ class FarmerController extends Controller
             'statusLabels' => Enums::STATUS_LABELS,
             'chartFinance' => $chartFinance,
             'chartPerformance' => $chartPerformance,
+            'chartMortality' => $chartMortality,
+            'budgetInitial'  => $budgetInitial,
+            'budgetConsumed' => $budgetConsumed,
+            'budgetRatio'    => $budgetRatio,
             'expenseBreakdown' => $expenseBreakdown,
         ]), 'farmer');
     }
