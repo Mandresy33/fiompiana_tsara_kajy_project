@@ -191,7 +191,7 @@
             });
             const data = await res.json();
             if (res.status === 401) {
-                const goLogin = confirm('Mila miditra amin\'ny kaonty ianao vao afaka manao ny commande. Hiditra ve ianao izao ?');
+                const goLogin = confirm('Vous devez être connecté(e) pour passer une commande. Souhaitez-vous vous connecter maintenant ?');
                 if (goLogin) {
                     window.location.href = '/login';
                 }

@@ -3,7 +3,7 @@
 
         <h1 class="login__title">e-ompy</h1>
         <div class="login__title-line"></div>
-        <p class="login__subtitle">Miditra amin'ny kaontinao</p>
+        <p class="login__subtitle">Connectez-vous à votre compte</p>
 
         <?php if ($error): ?>
             <div class="login__error" role="alert">
@@ -14,7 +14,7 @@
         <form class="login__form" method="POST" action="/login" novalidate>
 
             <div>
-                <label class="login__field-label" for="email">Adiresy mailaka</label>
+                <label class="login__field-label" for="email">Adresse e-mail</label>
                 <div class="login__field">
                     <span class="login__field-icon" aria-hidden="true">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -27,7 +27,7 @@
                         type="email"
                         id="email"
                         name="email"
-                        placeholder="anao@mailaka.com"
+                        placeholder="vous@exemple.com"
                         autocomplete="email"
                         required
                     >
@@ -35,7 +35,7 @@
             </div>
 
             <div>
-                <label class="login__field-label" for="password">Teny miafina</label>
+                <label class="login__field-label" for="password">Mot de passe</label>
                 <div class="login__field">
                     <span class="login__field-icon" aria-hidden="true">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -56,14 +56,14 @@
             </div>
 
             <button class="login__btn" type="submit">
-                Hiditra
+                Se connecter
             </button>
 
         </form>
 
         <p class="login__register">
-            Tsy mbola manana kaonty ?
-            <a href="/register">Hamorona kaonty</a>
+            Vous n'avez pas encore de compte ?
+            <a href="/register">Créer un compte</a>
         </p>
 
     </div>

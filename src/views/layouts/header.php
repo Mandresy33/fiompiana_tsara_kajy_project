@@ -21,18 +21,18 @@
     </button>
 
     <ul class="navbar__links" id="navLinks">
-        <li><a href="/">Fandraisana</a></li>
-        <li><a href="/about">Mombamomba</a></li>
+        <li><a href="/">Accueil</a></li>
+        <li><a href="/about">À propos</a></li>
         <li><a href="/project">Fiompiana Tsara Kajy</a></li>
         <li><a href="/marketplace">Marketplace</a></li>
         <li><a href="/guide">Guide</a></li>
         <li><a href="/forum">Forum</a></li>
         <li class="navbar__login-mobile">
-            <a href="/login" class="navbar__login">Hiditra</a>
+            <a href="/login" class="navbar__login">Connexion</a>
         </li>
     </ul>
 
-    <a class="navbar__login navbar__login-desktop" href="/login">Hiditra</a>
+    <a class="navbar__login navbar__login-desktop" href="/login">Connexion</a>
 </nav>
 
 <main class="main">

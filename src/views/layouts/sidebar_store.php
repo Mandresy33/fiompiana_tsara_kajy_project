@@ -15,7 +15,7 @@
                     <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
                 </svg>
             </span>
-            <span class="sidebar__label">Dashboard</span>
+            <span class="sidebar__label">Tableau de bord</span>
         </a>
 
         <a href="/store/<?= $store['id'] ?>/products"

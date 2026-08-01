@@ -34,25 +34,25 @@ $spaceUrl    = match ($accountType) {
     </button>
 
     <ul class="navbar__links" id="navLinks">
-        <li><a href="/">Fandraisana</a></li>
+        <li><a href="/">Accueil</a></li>
         <li><a href="/marketplace">Marketplace</a></li>
         <?php if ($isLoggedIn): ?>
-            <li><a href="/marketplace/orders">Ny commande-ko</a></li>
-            <li><a href="<?= htmlspecialchars($spaceUrl) ?>">Ny sehatro</a></li>
+            <li><a href="/marketplace/orders">Mes commandes</a></li>
+            <li><a href="<?= htmlspecialchars($spaceUrl) ?>">Mon espace</a></li>
             <li class="navbar__login-mobile">
-                <a href="/logout" class="navbar__login">Hivoaka</a>
+                <a href="/logout" class="navbar__login">Déconnexion</a>
             </li>
         <?php else: ?>
             <li class="navbar__login-mobile">
-                <a href="/login" class="navbar__login">Hiditra</a>
+                <a href="/login" class="navbar__login">Connexion</a>
             </li>
         <?php endif; ?>
     </ul>
 
     <?php if ($isLoggedIn): ?>
-        <a class="navbar__login navbar__login-desktop" href="/logout">Hivoaka</a>
+        <a class="navbar__login navbar__login-desktop" href="/logout">Déconnexion</a>
     <?php else: ?>
-        <a class="navbar__login navbar__login-desktop" href="/login">Hiditra</a>
+        <a class="navbar__login navbar__login-desktop" href="/login">Connexion</a>
     <?php endif; ?>
 </nav>
 

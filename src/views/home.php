@@ -9,9 +9,9 @@
         <p class="hero__subtitle"><?= htmlspecialchars($subtitle) ?></p>
         <p class="hero__description"><?= htmlspecialchars($description) ?></p>
         <div class="hero__actions">
-            <a href="/register" class="hero__btn hero__btn--primary">Hanomboka</a>
-            <a href="/marketplace" class="hero__btn hero__btn--ghost">Hijery ny Marketplace</a>
-            <a href="/about"    class="hero__btn hero__btn--ghost">Ahalala bebe kokoa</a>
+            <a href="/register" class="hero__btn hero__btn--primary">Commencer</a>
+            <a href="/marketplace" class="hero__btn hero__btn--ghost">Découvrir la Marketplace</a>
+            <a href="/about"    class="hero__btn hero__btn--ghost">En savoir plus</a>
         </div>
     </div>
 </section>

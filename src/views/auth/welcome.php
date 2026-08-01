@@ -1,21 +1,19 @@
 <?php
 // Labels lisibles par type de compte
 $accountLabels = [
-    'farmer'   => ['label' => 'Mpiompy',    'icon' => '🌾'],
-    'client'   => ['label' => 'Mpividy',     'icon' => '🛒'],
-    'supplier' => ['label' => 'Mpanome',     'icon' => '📦'],
-    'admin'    => ['label' => 'Administrateur', 'icon' => '⚙️'],
-    'simple'   => ['label' => 'Mpampiasa',   'icon' => '👤'],
+    'farmer'   => ['label' => 'Éleveur',         'icon' => '🌾'],
+    'client'   => ['label' => 'Acheteur / Client','icon' => '🛒'],
+    'supplier' => ['label' => 'Fournisseur',     'icon' => '📦'],
+    'admin'    => ['label' => 'Administrateur',  'icon' => '⚙️'],
+    'simple'   => ['label' => 'Utilisateur',     'icon' => '👤'],
 ];
 
 $account = $accountLabels[$account_type] ?? $accountLabels['simple'];
 
-// Destination principale selon le type de compte.
-// Les comptes client/simple n'ont pas encore d'espace dédié : la Marketplace
-// (achats, commandes) est leur point d'entrée le plus pertinent en attendant.
 $spaceUrl = match ($account_type) {
-    'farmer'   => '/farmer/projects',
+    'admin'    => '/admin/dashboard',
     'supplier' => '/supplier/dashboard',
+    'farmer'   => '/farmer/projects',
     'client'   => '/client/demands',
     default    => '/marketplace',
 };
@@ -31,7 +29,7 @@ $spaceUrl = match ($account_type) {
         </div>
 
         <!-- Texte de bienvenue -->
-        <p class="welcome__hello">Tongasoa indray,</p>
+        <p class="welcome__hello">Ravi de vous revoir,</p>
         <h1 class="welcome__name"><?= htmlspecialchars($name) ?></h1>
 
         <!-- Badge type de compte -->
@@ -48,7 +46,7 @@ $spaceUrl = match ($account_type) {
         <!-- Boutons -->
         <div class="welcome__actions">
             <a class="welcome__btn welcome__btn--primary" href="<?= htmlspecialchars($spaceUrl) ?>">
-                Mankany amin'ny sehatro
+                Accéder à mon espace
             </a>
             <?php if ($spaceUrl !== '/marketplace'): ?>
                 <a class="welcome__btn welcome__btn--outline" href="/marketplace">
@@ -56,7 +54,7 @@ $spaceUrl = match ($account_type) {
                 </a>
             <?php endif; ?>
             <a class="welcome__btn welcome__btn--outline" href="/logout">
-                Hiala
+                Se déconnecter
             </a>
         </div>
 

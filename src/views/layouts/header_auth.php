@@ -13,7 +13,7 @@
 <header class="header-auth">
     <a class="header-auth__logo" href="/">e-ompy</a>
     <a class="header-auth__market-link" href="/marketplace" title="Parcourir la marketplace sans compte">
-        Hijery ny Marketplace
+        Découvrir la Marketplace
     </a>
 </header>
 

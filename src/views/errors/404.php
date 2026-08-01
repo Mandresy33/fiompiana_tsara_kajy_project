@@ -1,13 +1,13 @@
 <section class="error-page">
     <div class="error-page__inner">
         <p class="error-page__code">404</p>
-        <h1 class="error-page__title">Oops, io pejy io tsy hita</h1>
+        <h1 class="error-page__title">Oups, cette page est introuvable</h1>
         <p class="error-page__desc">
-            <?= htmlspecialchars($message ?? "Ny pejy notadiavinao dia tsy misy na efa nafindra toerana.") ?>
+            <?= htmlspecialchars($message ?? "La page que vous recherchez n'existe pas ou a été déplacée.") ?>
         </p>
         <div class="error-page__actions">
-            <a href="/" class="hero__btn hero__btn--primary">Hiverina any am-boalohany</a>
-            <a href="/marketplace" class="hero__btn hero__btn--ghost">Hijery ny Marketplace</a>
+            <a href="/" class="hero__btn hero__btn--primary">Retour à l'accueil</a>
+            <a href="/marketplace" class="hero__btn hero__btn--ghost">Voir la Marketplace</a>
         </div>
     </div>
 </section>

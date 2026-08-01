@@ -1,13 +1,13 @@
 <section class="error-page">
     <div class="error-page__inner">
         <p class="error-page__code">500</p>
-        <h1 class="error-page__title">Nisy olana teo am-pandehanana</h1>
+        <h1 class="error-page__title">Une erreur est survenue</h1>
         <p class="error-page__desc">
-            <?= htmlspecialchars($message ?? "Nisy olana tsy nampoizina. Andramo indray afaka kelikely, na miverena any am-boalohany.") ?>
+            <?= htmlspecialchars($message ?? "Une erreur inattendue s'est produite. Réessayez dans quelques instants ou revenez à l'accueil.") ?>
         </p>
         <div class="error-page__actions">
-            <a href="/" class="hero__btn hero__btn--primary">Hiverina any am-boalohany</a>
-            <a href="/marketplace" class="hero__btn hero__btn--ghost">Hijery ny Marketplace</a>
+            <a href="/" class="hero__btn hero__btn--primary">Retour à l'accueil</a>
+            <a href="/marketplace" class="hero__btn hero__btn--ghost">Voir la Marketplace</a>
         </div>
     </div>
 </section>
