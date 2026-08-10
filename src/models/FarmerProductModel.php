@@ -21,10 +21,7 @@ class FarmerProductModel extends Model
     public function getAllProducts(): array
     {
         $stmt = $this->db->getPdo()->query(
-            'SELECT fp.*, fpc.name AS category_name
-             FROM farmerproducts fp
-             JOIN farmerproductcategories fpc ON fpc.id = fp.category_id
-             ORDER BY fpc.name ASC, fp.name ASC'
+            'SELECT * FROM farmer_products_view ORDER BY category_name ASC, name ASC'
         );
         return $stmt->fetchAll(\PDO::FETCH_ASSOC);
     }
@@ -32,10 +29,7 @@ class FarmerProductModel extends Model
     public function getById(int $id): array|false
     {
         $stmt = $this->db->getPdo()->prepare(
-            'SELECT fp.*, fpc.name AS category_name
-             FROM farmerproducts fp
-             JOIN farmerproductcategories fpc ON fpc.id = fp.category_id
-             WHERE fp.id = :id'
+            'SELECT * FROM farmer_products_view WHERE id = :id'
         );
         $stmt->execute(['id' => $id]);
         return $stmt->fetch(\PDO::FETCH_ASSOC);

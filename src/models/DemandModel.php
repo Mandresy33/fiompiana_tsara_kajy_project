@@ -17,29 +17,12 @@ use App\Core\Model;
 class DemandModel extends Model
 {
     private const SELECT_BASE = "
-        SELECT d.*,
-               fp.name AS product_name,
-               fp.url_image,
-               fpc.id   AS category_id,
-               fpc.name AS category_name
-        FROM demands d
-        JOIN farmerproducts fp          ON fp.id = d.product_id
-        JOIN farmerproductcategories fpc ON fpc.id = fp.category_id
+        SELECT * FROM demand_details_view d
     ";
 
-    /** Même base, avec en plus les coordonnées du client — utilisée côté éleveur */
+    /** Alias conservé pour compatibilité : la vue contient déjà les coordonnées du client */
     private const SELECT_WITH_CLIENT = "
-        SELECT d.*,
-               fp.name AS product_name,
-               fp.url_image,
-               fpc.id   AS category_id,
-               fpc.name AS category_name,
-               u.name, u.firstname, u.localisation
-        FROM demands d
-        JOIN farmerproducts fp          ON fp.id = d.product_id
-        JOIN farmerproductcategories fpc ON fpc.id = fp.category_id
-        JOIN clients c ON c.id = d.client_id
-        JOIN users   u ON u.id = c.user_id
+        SELECT * FROM demand_details_view d
     ";
 
     /** Crée une nouvelle demande (FTK12) */
@@ -119,7 +102,7 @@ class DemandModel extends Model
             WHERE d."isAvailable" = true';
         $params = [];
         if ($categoryId) {
-            $sql .= ' AND fpc.id = :category_id';
+            $sql .= ' AND category_id = :category_id';
             $params['category_id'] = $categoryId;
         }
         $sql .= ' ORDER BY d.id DESC';
@@ -141,8 +124,8 @@ class DemandModel extends Model
               AND EXISTS (
                   SELECT 1 FROM farmerspecialities fs
                   WHERE fs.id_farmer = :farmer_id
-                    AND (LOWER(fp.name) LIKE LOWER(CONCAT(\'%\', fs.speciality, \'%\'))
-                         OR LOWER(fpc.name) LIKE LOWER(CONCAT(\'%\', fs.speciality, \'%\')))
+                    AND (LOWER(product_name) LIKE LOWER(CONCAT(\'%\', fs.speciality, \'%\'))
+                         OR LOWER(category_name) LIKE LOWER(CONCAT(\'%\', fs.speciality, \'%\')))
               )
             ORDER BY d.id DESC';
 

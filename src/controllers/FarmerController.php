@@ -7,6 +7,7 @@ use App\Models\FarmerModel;
 use App\Models\ProjectModel;
 use App\Models\LivestockTypeModel;
 use App\Models\SimulationModel;
+use App\Models\MarketReferencePriceModel;
 use App\Models\DailyMonitoringModel;
 use App\Models\FinancialIndicatorModel;
 use App\Models\AlertModel;
@@ -220,11 +221,15 @@ class FarmerController extends Controller
             'std_mortality_rate_pct' => $project['std_mortality_rate_pct'],
         ]);
 
+        $prices = (new MarketReferencePriceModel())->getForLivestockType(
+            isset($project['types']) ? (int)$project['types'] : null
+        );
+
         (new FinancialIndicatorModel())->create(
             (int)$id,
             0.0,
             0.0,
-            $result['estimated_weight'] * Enums::DEFAULT_SALE_PRICE_PER_KG,
+            $result['estimated_weight'] * (float)$prices['sale_price_per_kg'],
             $result['estimated_profit'],
             $result['num_animals_optimal']
         );
@@ -314,10 +319,13 @@ class FarmerController extends Controller
         ], array_reverse($monitorings));
 
         $initialAnimalsEstimate = max(0, (int)($latest['num_animal_alive'] ?? 0) + (int)($cumulative['total_mortality'] ?? 0));
+        $dashPrices = (new MarketReferencePriceModel())->getForLivestockType(
+            isset($project['types']) ? (int)$project['types'] : null
+        );
         $expenseBreakdown = [
-            ['label' => 'Aliments', 'value' => max(0, (float)($cumulative['total_food_quantity'] ?? 0) * Enums::DEFAULT_FOOD_PRICE_PER_KG)],
+            ['label' => 'Aliments', 'value' => max(0, (float)($cumulative['total_food_quantity'] ?? 0) * (float)$dashPrices['food_price_per_kg'])],
             ['label' => 'Dépenses additionnelles', 'value' => max(0, (float)($cumulative['total_additional_expense'] ?? 0))],
-            ['label' => 'Acquisition', 'value' => $initialAnimalsEstimate * Enums::DEFAULT_ACQUISITION_COST],
+            ['label' => 'Acquisition', 'value' => $initialAnimalsEstimate * (float)$dashPrices['acquisition_cost']],
         ];
 
         // Budget consommé (P-04/P-09) : sert à la barre de progression du dashboard
@@ -432,11 +440,15 @@ class FarmerController extends Controller
         $initialAnimals = $simResult['num_animals_optimal'];
         $numAliveNow    = max(0, $initialAnimals - (int)$cumulative['total_mortality']);
 
-        $realTotalCost = ((float)$cumulative['total_food_quantity'] * Enums::DEFAULT_FOOD_PRICE_PER_KG)
+        $prices = (new MarketReferencePriceModel())->getForLivestockType(
+            isset($project['types']) ? (int)$project['types'] : null
+        );
+
+        $realTotalCost = ((float)$cumulative['total_food_quantity'] * $prices['food_price_per_kg'])
                         + (float)$cumulative['total_additional_expense']
-                        + ($initialAnimals * Enums::DEFAULT_ACQUISITION_COST);
+                        + ($initialAnimals * $prices['acquisition_cost']);
         $costPerAnimal   = $numAliveNow > 0 ? $realTotalCost / $numAliveNow : 0;
-        $salePriceRec    = $project['target_sales_weight'] * Enums::DEFAULT_SALE_PRICE_PER_KG;
+        $salePriceRec    = $project['target_sales_weight'] * $prices['sale_price_per_kg'];
         $estimatedProfit = ($numAliveNow * $salePriceRec) - $realTotalCost;
 
         (new FinancialIndicatorModel())->create(

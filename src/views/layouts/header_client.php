@@ -17,7 +17,7 @@
     </a>
     <div class="farmer-header__right">
         <a href="/marketplace" class="farmer-header__icon-btn" title="Marketplace">
-            <img src="/assets/images/icon/shopping-bag.svg" alt="Marketplace" style="width:20px;height:20px;">
+            <img src="/public/assets/images/icon/market_place.png" alt="Marketplace" style="width:20px;height:20px;">
         </a>
         <div class="farmer-header__avatar"><?= strtoupper(substr($user_name ?? 'C', 0, 1)) ?></div>
         <span class="farmer-header__username"><?= htmlspecialchars($user_name ?? '') ?></span>

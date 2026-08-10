@@ -20,7 +20,7 @@
     </a>
     <div class="supplier-header__right">
         <a href="/marketplace" class="supplier-header__icon-btn" title="Voir la Marketplace">
-            <img src="/assets/images/icon/shopping-bag.svg" alt="Marketplace" style="width:20px;height:20px;">
+            <img src="/assets/images/icon/market_place.png" alt="Marketplace" style="width:20px;height:20px;">
         </a>
         <a href="#" class="supplier-header__icon-btn">
             <img src="/assets/images/icon/bell.svg" alt="Notifications" style="width:20px;height:20px;">

@@ -73,15 +73,10 @@ class Enums
     ];
 
     /**
-     * PARAMÈTRES DE SIMULATION (UC-04)
-     * Le schéma ne fournit pas de prix de marché ni de coût d'acquisition
-     * par animal (P-29 "Gestion des données marché" gère normalement ces
-     * prix de référence côté admin — hors périmètre demandé ici).
-     * Ces constantes sont donc des valeurs par défaut modifiables,
-     * en attendant que le module Admin (P-29) alimente une vraie table
-     * de prix de référence.
+     * Les anciens prix de référence statiques (DEFAULT_FOOD_PRICE_PER_KG,
+     * DEFAULT_ACQUISITION_COST, DEFAULT_SALE_PRICE_PER_KG) ont été retirés
+     * d'ici : ils sont désormais pilotés en base, par type d'élevage, dans
+     * la table `market_reference_prices` — voir App\Models\MarketReferencePriceModel.
+     * Gérable depuis le dashboard Admin.
      */
-    public const DEFAULT_FOOD_PRICE_PER_KG      = 800;   // Ar / kg d'aliment
-    public const DEFAULT_ACQUISITION_COST       = 5000;  // Ar / animal (achat/poussin/jeune animal)
-    public const DEFAULT_SALE_PRICE_PER_KG      = 12000; // Ar / kg vif à la vente
 }

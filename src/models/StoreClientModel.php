@@ -11,26 +11,9 @@ class StoreClientModel extends Model
     public function getByStore(int $storeId): array
     {
         $stmt = $this->db->getPdo()->prepare('
-            SELECT 
-                sc.*,
-                COALESCE(COUNT(DISTINCT o.id), 0) AS nb_orders,
-                COALESCE(SUM(o.total_amount), 0)  AS total_spent,
-                MAX(o.order_date)                  AS last_order
-            FROM store_clients sc
-            LEFT JOIN orders o
-                   ON o.store_id = sc.store_id
-                  AND (
-                        (sc.user_id IS NOT NULL AND o.user_id = sc.user_id)
-                     OR (sc.user_id IS NULL AND sc.email IS NOT NULL
-                         AND sc.email <> \'\'
-                         AND o.user_id IN (
-                             SELECT id FROM users WHERE LOWER(email) = LOWER(sc.email)
-                         ))
-                      )
-            WHERE sc.store_id = :store_id
-            GROUP BY sc.id, sc.store_id, sc.name, sc.email,
-                     sc.phone, sc.address, sc.notes, sc.user_id, sc.created_at
-            ORDER BY total_spent DESC, sc.name ASC
+            SELECT * FROM store_client_stats_view
+            WHERE store_id = :store_id
+            ORDER BY total_spent DESC, name ASC
         ');
         $stmt->execute(['store_id' => $storeId]);
         return $stmt->fetchAll(\PDO::FETCH_ASSOC);

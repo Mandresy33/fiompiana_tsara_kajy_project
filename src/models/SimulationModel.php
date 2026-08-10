@@ -2,7 +2,6 @@
 namespace App\Models;
 
 use App\Core\Model;
-use App\Core\Enums;
 
 class SimulationModel extends Model
 {
@@ -10,8 +9,7 @@ class SimulationModel extends Model
      * UC-04 — Calcule une simulation à partir du budget initial de l'éleveur
      * et des caractéristiques du type d'élevage choisi.
      *
-     * Hypothèses de calcul (documentées dans Enums::DEFAULT_*, à ajuster
-     * quand le module Admin - P-29 - fournira de vrais prix de référence) :
+     * Hypothèses de calcul :
      *  - quantité d'aliment totale par animal = ratio_food_cost (indice de
      *    consommation) x target_sales_weight
      *  - coût total par animal = coût aliment + coût d'acquisition
@@ -19,6 +17,11 @@ class SimulationModel extends Model
      *  - survivants estimés = nombre d'animaux x (1 - taux de mortalité std)
      *  - revenu estimé = survivants x poids cible x prix de vente au kg
      *  - date de vente optimale = durée du cycle (en jours depuis le début)
+     *
+     * Les prix (aliment/kg, acquisition/animal, vente/kg) ne sont plus des
+     * constantes codées en dur : ils sont lus dans la table
+     * market_reference_prices (par type d'élevage, avec repli sur une valeur
+     * globale), gérable depuis le dashboard Admin — voir MarketReferencePriceModel.
      */
     public function simulate(float $initialBudget, array $livestockType): array
     {
@@ -27,9 +30,12 @@ class SimulationModel extends Model
         $targetWeight     = (float)($livestockType['target_sales_weight'] ?? 0);
         $mortalityPct     = (float)($livestockType['std_mortality_rate_pct'] ?? 0);
 
-        $foodPricePerKg     = Enums::DEFAULT_FOOD_PRICE_PER_KG;
-        $acquisitionCost    = Enums::DEFAULT_ACQUISITION_COST;
-        $salePricePerKg     = Enums::DEFAULT_SALE_PRICE_PER_KG;
+        $prices = (new MarketReferencePriceModel())->getForLivestockType(
+            isset($livestockType['id']) ? (int)$livestockType['id'] : null
+        );
+        $foodPricePerKg  = (float)$prices['food_price_per_kg'];
+        $acquisitionCost = (float)$prices['acquisition_cost'];
+        $salePricePerKg  = (float)$prices['sale_price_per_kg'];
 
         $foodQtyPerAnimal  = $ratioFoodCost * $targetWeight;
         $foodCostPerAnimal = $foodQtyPerAnimal * $foodPricePerKg;
@@ -55,6 +61,7 @@ class SimulationModel extends Model
             'estimated_profit'    => round($estimatedProfit, 2),
             'optimal_sale_date'   => $dayCycleDuration,
             'estimated_weight'    => (int)round($targetWeight),
+            'is_feasible'         => $numAnimalsOptimal > 0 && $estimatedProfit > 0,
         ];
     }
 

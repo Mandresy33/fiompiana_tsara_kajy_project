@@ -8,12 +8,9 @@ class ProductStoreModel extends Model
     public function getByStore(int $storeId): array
     {
         $stmt = $this->db->getPdo()->prepare('
-            SELECT ps.*, p.name, p.url_image, c.name AS category_name
-            FROM productstore ps
-            JOIN products p ON p.id = ps.product_id
-            JOIN categories c ON c.id = p.category_id
-            WHERE ps.store_id = :store_id
-            ORDER BY p.name ASC
+            SELECT * FROM store_products_view
+            WHERE store_id = :store_id
+            ORDER BY name ASC
         ');
         $stmt->execute(['store_id' => $storeId]);
         return $stmt->fetchAll(\PDO::FETCH_ASSOC);
@@ -23,10 +20,8 @@ class ProductStoreModel extends Model
     public function getOne(int $storeId, int $productId): array|false
     {
         $stmt = $this->db->getPdo()->prepare('
-            SELECT ps.*, p.name, p.url_image, p.category_id
-            FROM productstore ps
-            JOIN products p ON p.id = ps.product_id
-            WHERE ps.store_id = :store_id AND ps.product_id = :product_id
+            SELECT * FROM store_products_view
+            WHERE store_id = :store_id AND product_id = :product_id
         ');
         $stmt->execute(['store_id' => $storeId, 'product_id' => $productId]);
         return $stmt->fetch(\PDO::FETCH_ASSOC);

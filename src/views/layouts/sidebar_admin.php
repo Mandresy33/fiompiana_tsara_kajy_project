@@ -55,6 +55,17 @@
             <span class="fm-sidebar__label-text">Marketplace</span>
         </a>
 
+        <a href="/admin/market-prices"
+           class="fm-sidebar__item <?= ($active ?? '') === 'market-prices' ? 'fm-sidebar__item--active' : '' ?>" style="color:#f1f5f9;">
+            <span class="fm-sidebar__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="1" x2="12" y2="23"/>
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                </svg>
+            </span>
+            <span class="fm-sidebar__label-text">Prix de référence (simulations)</span>
+        </a>
+
         <div class="fm-sidebar__divider" style="border-top:1px solid #334155; margin:1rem 0;"></div>
 
         <a href="/" class="fm-sidebar__item" style="color:#f1f5f9;">

@@ -5,21 +5,21 @@
 
 /* ── Variables (reprises du thème global) ── */
 :root {
-    --red:        #9b2226;
-    --red-dark:   #7a2020;
-    --red-deeper: #5c1717;
-    --brown-deep: #2b0a0a;
-    --beige:      #f0cfc5;
-    --beige-light:#fdfaf8;
-    --beige-mid:  #f5ddd6;
+    --red:        var(--red);
+    --red-dark:   var(--red-dark);
+    --red-deeper: var(--red-deeper);
+    --brown-deep: var(--brown-deep);
+    --beige:      var(--beige);
+    --beige-light:var(--bg);
+    --beige-mid:  var(--beige-mid);
     --border:     #e8d5d0;
-    --gray:       #6b6b6b;
-    --white:      #ffffff;
+    --gray:       var(--gray);
+    --white:      var(--white);
     --green-soft: rgba(34, 197, 94, 0.12);
-    --green-icon: #166534;
+    --green-icon: var(--success);
     --rose-soft:  rgba(155, 34, 38, 0.12);
     --amber-soft: rgba(217, 119, 6, 0.12);
-    --amber-icon: #92400e;
+    --amber-icon: var(--warning);
 }
 
 /* ══════════════════════════════
@@ -27,7 +27,7 @@
 ══════════════════════════════ */
 .proj-hero {
     position: relative;
-    background: linear-gradient(140deg, var(--brown-deep) 0%, #5c1717 60%, #9b2226 100%);
+    background: linear-gradient(140deg, var(--brown-deep) 0%, var(--red-deeper) 60%, var(--red) 100%);
     min-height: 55vh;
     display: flex;
     align-items: center;
