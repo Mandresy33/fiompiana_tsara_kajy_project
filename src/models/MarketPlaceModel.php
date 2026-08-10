@@ -12,20 +12,8 @@ class MarketPlaceModel extends Model
     public function getAllStores(): array
     {
         $stmt = $this->db->getPdo()->query('
-            SELECT
-                s.id,
-                s.name,
-                s.description,
-                s.localisation,
-                u.name        AS supplier_name,
-                u.firstname   AS supplier_firstname,
-                COUNT(DISTINCT ps.product_id) AS product_count
-            FROM stores s
-            JOIN suppliers sup ON sup.id = s.supplier_id
-            JOIN users u       ON u.id   = sup.user_id
-            LEFT JOIN productstore ps ON ps.store_id = s.id AND ps.quantity > 0
-            GROUP BY s.id, s.name, s.description, s.localisation, u.name, u.firstname
-            ORDER BY s.name ASC
+            SELECT * FROM store_marketplace_view
+            ORDER BY name ASC
         ');
         return $stmt->fetchAll(\PDO::FETCH_ASSOC);
     }
@@ -36,23 +24,11 @@ class MarketPlaceModel extends Model
     public function searchStores(string $q): array
     {
         $stmt = $this->db->getPdo()->prepare('
-            SELECT
-                s.id,
-                s.name,
-                s.description,
-                s.localisation,
-                u.name        AS supplier_name,
-                u.firstname   AS supplier_firstname,
-                COUNT(DISTINCT ps.product_id) AS product_count
-            FROM stores s
-            JOIN suppliers sup ON sup.id = s.supplier_id
-            JOIN users u       ON u.id   = sup.user_id
-            LEFT JOIN productstore ps ON ps.store_id = s.id AND ps.quantity > 0
-            WHERE LOWER(s.name) LIKE LOWER(:q)
-               OR LOWER(s.localisation) LIKE LOWER(:q)
-               OR LOWER(s.description) LIKE LOWER(:q)
-            GROUP BY s.id, s.name, s.description, s.localisation, u.name, u.firstname
-            ORDER BY s.name ASC
+            SELECT * FROM store_marketplace_view
+            WHERE LOWER(name) LIKE LOWER(:q)
+               OR LOWER(localisation) LIKE LOWER(:q)
+               OR LOWER(description) LIKE LOWER(:q)
+            ORDER BY name ASC
         ');
         $stmt->execute(['q' => '%' . $q . '%']);
         return $stmt->fetchAll(\PDO::FETCH_ASSOC);
@@ -64,15 +40,7 @@ class MarketPlaceModel extends Model
     public function getStoreById(int $storeId): array|false
     {
         $stmt = $this->db->getPdo()->prepare('
-            SELECT
-                s.*,
-                u.name      AS supplier_name,
-                u.firstname AS supplier_firstname,
-                u.email     AS supplier_email
-            FROM stores s
-            JOIN suppliers sup ON sup.id = s.supplier_id
-            JOIN users u       ON u.id   = sup.user_id
-            WHERE s.id = :id
+            SELECT * FROM store_marketplace_view WHERE id = :id
         ');
         $stmt->execute(['id' => $storeId]);
         return $stmt->fetch(\PDO::FETCH_ASSOC);

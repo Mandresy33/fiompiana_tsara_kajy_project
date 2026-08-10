@@ -1,7 +1,7 @@
 /* ══════════════════════════════════════════════════════════
    farmer.css — Espace Éleveur (Gestion de projet & simulation)
    Palette alignée sur le thème existant (store.css / supplier.css) :
-   accent terracotta #C47A6A, fond sombre, texte clair.
+   accent terracotta var(--terracotta), fond sombre, texte clair.
    ══════════════════════════════════════════════════════════ */
 
 :root {
@@ -9,12 +9,12 @@
     --fm-panel:     #262322;
     --fm-panel-2:   #2e2a28;
     --fm-border:    rgba(237,232,227,0.08);
-    --fm-text:      #ede8e3;
+    --fm-text:      var(--panel-bg);
     --fm-text-dim:  rgba(237,232,227,0.65);
-    --fm-accent:    #C47A6A;
+    --fm-accent:    var(--terracotta);
     --fm-accent-2:  #5B8266;
     --fm-info:      #6C9BD1;
-    --fm-warning:   #D9A441;
+    --fm-warning:   var(--warning);
     --fm-critical:  #C4544A;
 }
 
@@ -44,13 +44,13 @@
 }
 .farmer-header__badge {
     position: absolute; top: -4px; right: -4px;
-    background: var(--fm-critical); color: #fff;
+    background: var(--fm-critical); color: var(--white);
     font-size: 0.65rem; line-height: 1;
     padding: 2px 5px; border-radius: 999px;
 }
 .farmer-header__avatar {
     width: 32px; height: 32px; border-radius: 50%;
-    background: var(--fm-accent); color: #fff;
+    background: var(--fm-accent); color: var(--white);
     display: flex; align-items: center; justify-content: center;
     font-weight: bold;
 }
@@ -85,7 +85,7 @@
 .fm-sidebar__icon svg { width: 18px; height: 18px; }
 .fm-sidebar__label-text { font-size: 0.9rem; }
 .fm-sidebar__badge {
-    margin-left: auto; background: var(--fm-critical); color: #fff;
+    margin-left: auto; background: var(--fm-critical); color: var(--white);
     font-size: 0.65rem; padding: 2px 6px; border-radius: 999px;
 }
 .fm-sidebar__divider { height: 1px; background: var(--fm-border); margin: 0.75rem 1.25rem; }
@@ -101,7 +101,7 @@
 /* ── Buttons ── */
 .fm__cta {
     display: inline-block;
-    background: var(--fm-accent); color: #fff;
+    background: var(--fm-accent); color: var(--white);
     padding: 0.65rem 1.3rem; border-radius: 8px;
     text-decoration: none; font-weight: bold; border: none; cursor: pointer;
     font-family: inherit; font-size: 0.95rem;
@@ -117,7 +117,7 @@
 .fm__btn-ghost:hover { color: var(--fm-text); border-color: var(--fm-text-dim); }
 .fm__btn-ghost--sm { padding: 0.35rem 0.75rem; font-size: 0.8rem; }
 .fm__btn-danger {
-    background: var(--fm-critical); color: #fff; border: none;
+    background: var(--fm-critical); color: var(--white); border: none;
     padding: 0.65rem 1.3rem; border-radius: 8px; font-weight: bold;
     font-family: inherit; font-size: 0.95rem; cursor: pointer;
 }
@@ -214,4 +214,31 @@
     .fm-sidebar { width: 100%; }
     .fm__form-grid { grid-template-columns: 1fr; }
     .fm__chart-grid { grid-template-columns: 1fr; }
+    .farmer-main { padding: 1.5rem; }
+}
+
+@media (max-width: 600px) {
+    .farmer-header { padding: 0.75rem 1rem; flex-wrap: wrap; gap: 0.5rem; }
+    .farmer-header__username { display: none; }
+    .farmer-main { padding: 1rem; }
+
+    .fm-sidebar { padding: 1rem 0; }
+    .fm-sidebar__nav { flex-direction: row; flex-wrap: wrap; gap: 0.35rem; padding: 0 0.75rem; }
+    .fm-sidebar__item { padding: 0.5rem 0.75rem; border-left: none; border-radius: 8px; }
+    .fm-sidebar__item--active { border-left: none; }
+    .fm-sidebar__label-text { font-size: 0.82rem; }
+    .fm-sidebar__brand { padding: 0 0.75rem 0.75rem; }
+
+    .fm__head { flex-direction: column; align-items: flex-start; }
+    .fm__head-actions { width: 100%; }
+    .fm__kpi { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+    .fm__panel { padding: 1rem; }
+    .fm__panel:has(.fm__table) { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .fm__table { min-width: 560px; }
+    .fm__form-actions { flex-direction: column; align-items: stretch; }
+    .fm__sim-banner { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 400px) {
+    .fm__kpi { grid-template-columns: 1fr; }
 }

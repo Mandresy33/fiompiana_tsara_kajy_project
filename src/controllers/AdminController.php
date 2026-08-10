@@ -5,6 +5,7 @@ use App\Core\Controller;
 use App\Models\AdminModel;
 use App\Models\TrainingModel;
 use App\Models\LivestockTypeModel;
+use App\Models\MarketReferencePriceModel;
 
 class AdminController extends Controller
 {
@@ -218,5 +219,41 @@ class AdminController extends Controller
         $trainingModel->delete((int)$id);
 
         $this->redirect('/admin/trainings?success=' . urlencode('Formation supprimée.'));
+    }
+
+    /**
+     * Prix de référence marché utilisés par le module Simulation (UC-04) :
+     * coût aliment/kg, coût acquisition/animal, prix vente/kg — par type
+     * d'élevage. Remplace les anciennes constantes codées en dur.
+     */
+    public function marketPrices(): void
+    {
+        $this->requireAdmin();
+        $priceModel = new MarketReferencePriceModel();
+
+        $this->render('admin/market_prices', array_merge($this->base('market-prices'), [
+            'title'  => 'Prix de référence marché (simulations)',
+            'prices' => $priceModel->getAll(),
+            'success'=> $_GET['success'] ?? null,
+            'error'  => $_GET['error']   ?? null,
+        ]), 'admin');
+    }
+
+    public function updateMarketPrice(string $id): void
+    {
+        $this->requireAdmin();
+        $priceModel = new MarketReferencePriceModel();
+
+        $foodPrice       = (float)($_POST['food_price_per_kg'] ?? 0);
+        $acquisitionCost = (float)($_POST['acquisition_cost']  ?? 0);
+        $salePrice       = (float)($_POST['sale_price_per_kg'] ?? 0);
+
+        if ($foodPrice <= 0 || $acquisitionCost <= 0 || $salePrice <= 0) {
+            $this->redirect('/admin/market-prices?error=' . urlencode('Les prix doivent être des nombres positifs.'));
+            return;
+        }
+
+        $priceModel->update((int)$id, $foodPrice, $acquisitionCost, $salePrice, (int)$_SESSION['user_id']);
+        $this->redirect('/admin/market-prices?success=' . urlencode('Prix de référence mis à jour.'));
     }
 }

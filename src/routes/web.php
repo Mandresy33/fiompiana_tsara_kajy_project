@@ -68,6 +68,10 @@ $router->get('/admin/trainings/{id}/edit',               'AdminController@editTr
 $router->post('/admin/trainings/{id}/edit',              'AdminController@updateTraining');
 $router->post('/admin/trainings/{id}/delete',            'AdminController@deleteTraining');
 
+// Prix de référence marché (alimentent le module Simulation — UC-04)
+$router->get('/admin/market-prices',                     'AdminController@marketPrices');
+$router->post('/admin/market-prices/{id}/edit',          'AdminController@updateMarketPrice');
+
 // ═══════════════════════════════════════════════════════
 // ESPACE ÉLEVEUR — Gestion de projet & simulation
 // (P-04 à P-12 du sitemap — sans vente, sans forum)

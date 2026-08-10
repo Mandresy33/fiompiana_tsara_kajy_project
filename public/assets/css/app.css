@@ -15,6 +15,7 @@
 
 /* ── Variables ── */
 :root {
+    /* Palette de marque — rouge/brun chaud (existant, source de vérité du projet) */
     --red:        #9b2226;
     --red-dark:   #7a2020;
     --red-deeper: #5c1717;
@@ -28,7 +29,47 @@
     --beige:      #f0cfc5;
     --beige-light:#fdf7f5;
     --beige-mid:  #f5ddd6;
+
+    /* Famille terracotta — variante chaude utilisée dans les espaces éleveur/magasin/fournisseur.
+       Unifiée ici pour éviter les teintes proches-mais-différentes d'un fichier à l'autre. */
+    --terracotta:         #c47a6a;
+    --terracotta-dark:    #b36656;
+    --terracotta-deep:    #7a4a38;
+    --terracotta-deepest: #5c3527;
+    --panel-bg:           #ede8e3;
+    --muted-warm:         #8a7a74;
+
+    /* Famille ambre — accents utilisés côté marketplace/authentification */
+    --amber:       #c8763a;
+    --amber-dark:  #a85f2b;
+    --amber-bg:    #fbf6ee;
+    --amber-light: #e0a469;
+
+    /* Couleurs sémantiques (statuts) — harmonisées sur l'ensemble du projet,
+       y compris le dashboard Admin, pour que "actif/inactif", "succès/erreur"
+       aient toujours la même signification visuelle partout. */
+    --success:    #15803d;
+    --success-bg: #dcfce7;
+    --danger:     #b91c1c;
+    --danger-bg:  #fee2e2;
+    --warning:    #b45309;
+    --warning-bg: #fef3c7;
+    --info:       #0369a1;
+    --info-bg:    #e0f2fe;
+    --violet:     #6d28d9;
+    --violet-bg:  #ede9fe;
+
+    /* Échelle d'arrondis et d'espacements partagée */
+    --radius-sm: 8px;
+    --radius:    12px;
+    --radius-lg: 16px;
+
+    /* Points de rupture (documentés ; utilisés dans les @media du projet) :
+       1024px = petits écrans / tablette large
+       768px  = tablette
+       480px  = mobile */
 }
+
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 /* ── NAVBAR ── */
 .navbar {
@@ -1476,16 +1517,18 @@ body {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 1.5px;
+            background-color: var(--beige);
         }
  
         .mission-card {
-            background: var(--white);
+            background: var(--beige);
             padding: 2.5rem 2rem;
             position: relative;
             transition: background 0.25s ease;
             cursor: default;
             margin-right: 5px;
             border-radius: 12px;
+            list-style: none;
         }
  
         .mission-card:hover {
@@ -1621,7 +1664,8 @@ body {
             padding: 2.2rem 1.8rem;
             position: relative;
             transition: border-color 0.25s, background 0.25s;
-            background: rgba(255,255,255,0.02);
+            background: rgba(255,255,255);
+            list-style: none;
         }
  
         .vision-card:hover {
@@ -1632,7 +1676,7 @@ body {
         .vision-card__icon {
             width: 80px;
             height: 80px;
-            background: rgba(240, 207, 197, 0.08);
+            background: rgba(35, 9, 1);
             border-radius: 10px;
             display: flex;
             align-items: center;
@@ -1657,7 +1701,7 @@ body {
  
         .vision-card__texte {
             font-size: 0.85rem;
-            color: rgba(240, 207, 197, 0.55);
+            color: rgb(144, 89, 72);
             line-height: 1.7;
         }
  
